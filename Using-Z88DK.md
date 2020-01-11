@@ -216,6 +216,8 @@ The memory model for this implementation has the C data and bss sections will fo
 
 To ensure there is no conflict with BASIC, the initial `Memory top?` question should be answered with `35071` (`0x88FF`) or lower.
 
+Further information on preparing C programs can be found on the [hexload page](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload#how-to-prepare-c-programs).
+
 ### CPM
 
 The `zcc +rc2014 -subtype=cpm` subtype is designed for any RC2014 running CP/M.
