@@ -123,7 +123,7 @@ There are two C compilers available. One C compiler is `sccz80` which is derived
 
 The other C compiler is a patch of `sdcc`, another open source compiler that attempts to implement subsets of C89, C99 and C11. `sdcc` is an optimizing compiler and z88dk's patch improves on sdcc's output by supplying a few Z80 bugfixes not yet incorporated into sdcc itself, providing a large number of optimised intrinisc compiler functions, and by supplying a very large set of peephole rules to further improve output.
 
-You can choose which C compiler you use by selecting the appropriate switch on the command line. In your makefile you are using `sccz80` if you use "-clib=new". To use `zsdcc`, "-clib=sdcc_ix" or "-clib=sdcc_iy" would appear in the compile line.
+You can choose which C compiler you use by selecting the appropriate switch on the command line. In your makefile you are using `sccz80` if you use `-clib=new`. To use `zsdcc`, `-clib=sdcc_ix` or `-clib=sdcc_iy` would appear in the compile line.
 
 ## Basic Usage
 A command line for compiling a C file or `.lst` file containing a simple list of mixed C and asm files can look complicated, but really it is pretty straight forward. 
@@ -161,7 +161,7 @@ It's always preferable to use the `sdcc_iy` version of the library because this 
 
 z88dk's C libraries are different from other development environments and compilers in that they are written in z80 (8080, z180, z80n) assembly language, so they are more compact and faster than other C libraries which are written in C.
 
-z88dk offers new library offers two floating point libraries. The [`math48` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math48/MATH48_MANUAL.txt) is the default ( `-lm`), and has been proven over many years. The new [`math32` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md) is written to take advantage of z180 and z80n (SpectrumNext) hardware multiply instructions (`--math32` and `--math32_fast`), and is mostly IEEE754 32-bit floating point compliant. The `zsdcc` compiler also works with 32-bit floating point numbers, and therefore the additional accuracy provided by `math48`, with a 40-bit matissa, is mostly unused.
+z88dk new library offers two floating point libraries. The [`math48` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math48/MATH48_MANUAL.txt) is the default ( `-lm`), and has been proven correct over many years. The new [`math32` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md) is written to take advantage of z180 and z80n (SpectrumNext) hardware multiply instructions (`--math32` and `--math32_fast`), and is mostly IEEE754 32-bit floating point compliant. The `zsdcc` compiler also works with 32-bit floating point numbers, and therefore the additional accuracy provided by `math48`, with a 40-bit matissa, is mostly unused.
 
 ## 3rd Party Libraries
 
