@@ -1,8 +1,10 @@
-The [Small Computer Monitor](https://smallcomputercentral.wordpress.com/small-computer-monitor/) is a classic machine code monitor for Z80/Z180 based systems. It was written by Stephen Cousins. It supports [RC2014}9https://smallcomputercentral.wordpress.com/rc2014/) systems.
+The [Small Computer Monitor](https://smallcomputercentral.wordpress.com/small-computer-monitor/) is a classic machine code monitor for Z80/Z180 based systems. It was written by Stephen Cousins.
 
-[Documentation on the SCM is available from here](https://smallcomputercentral.wordpress.com/small-computer-monitor/small-computer-monitor-v1-0/).
+It supports [RC2014](https://smallcomputercentral.wordpress.com/rc2014/) systems.
 
-Typing a ? or HELP will bring up the help screen, which shows the commands available
+Full documentation on the SCM is available from [here](https://smallcomputercentral.wordpress.com/small-computer-monitor/small-computer-monitor-v1-0/).
+
+As an introduction typing a `?` or `HELP` will bring up the help screen, which shows the commands available
 ```
 *?
 Small Computer Monitor by Stephen C Cousins (www.scc.me.uk)
@@ -19,7 +21,7 @@ BAUD <device> <rate> | CONSOLE <device>
 FILL <start> <end> <byte> | API <function> [<A>] [<DE>]
 DEVICES, DIR, HELP, RESET
 ```
-The 2nd variation has the designation “88” and is a 16k ROM for use on the RC2014 Pro.  This works exactly the same as the “9”, but includes a BASIC and CP/M loader;
+A 2nd variation has the ROM designation “88” and is a 16k ROM for use on the RC2014 Pro. This works exactly the same as the “9”, but includes a BASIC and CP/M loader;
 ```
 *?
 Small Computer Monitor by Stephen C Cousins (www.scc.me.uk)
