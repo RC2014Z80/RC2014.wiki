@@ -137,7 +137,7 @@ The sdcc_ix and sdcc_iy libraries are chosen when sdcc is the compiler and are s
 
 It's always preferable to use the “sdcc_iy” version of the library because this gives sdcc sole use of ix for its frame pointer while the library uses iy. If “sdcc_ix” is selected, sdcc and the library must share ix which means the library must insert extra code to preserve the ix register when it is used. This means the “sdcc_iy” compile will be smaller.
 
-z88dk's C library is different from other compilers in that it is written in assembly language, so it is more compact and faster than other z80 C compilers.
+z88dk's C libraries are different from other development environments and compilers in that they are written in z80 (z180, z80n) assembly language, so they are more compact and faster than other libraries written in C.
 
 ## 3rd Party Libraries
 
