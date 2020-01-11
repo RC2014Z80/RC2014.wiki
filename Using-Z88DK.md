@@ -94,7 +94,7 @@ zcc +rc2014 -subtype=sio -v -m -SO3 --max-allocs-per-node200000 --c-code-in-asm 
 
 ### Using the C compiler
 
-Assuming we have a source code called test.c
+Assuming we have a source code called `test.c`.
 
 ```C
 int main(void)
@@ -105,14 +105,14 @@ int main(void)
 We can compile it and produce binary CODE and DATA sections. The CODE and DATA sections need to be concatenated, and then assembled into an Intel HEX file by appmake.
 
 ```
-zcc +rc2014 -subtype=rom -v -m -SO3 --max-allocs-per-node200000 --c-code-in-asm --list test.c -o test -create-app
+zcc +rc2014 -subtype=none -v -m -SO3 --max-allocs-per-node200000 --c-code-in-asm --list test.c -o test -create-app
 ```
 
 The binary code can be checked by installing and then using a disassembler z80dasm
 
 ```
 sudo apt install z80dasm
-z80dasm --address --labels --origin=0x0000 test.bin
+z80dasm --address --labels --origin=0x9000 test.bin
 ```
 
 ## Compiler
