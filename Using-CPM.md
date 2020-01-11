@@ -1,4 +1,4 @@
-The RC2014 Pro runs CP/M as standard, or a CP/M Upgrade Kit can be added to the RC2014 Classic or RC2014 Plus.  The implementation supplied is CP/M 2.2 and, as with BASIC, this has been modified by Grant Searle and is used with his kind permission.
+The RC2014 Pro runs CP/M as standard, or a CP/M Upgrade Kit can be added to the RC2014 Classic or RC2014 Plus.  The implementation supplied is CP/M 2.2 and, as with BASIC, this has been modified by Grant Searle and is used with his kind permission. A [guide to getting CP/M running can be found here](https://rc2014.co.uk/1458/simple-guide-to-getting-cpm-running-on-rc2014/).
 
 The CP/M Monitor has been modified to allow it to be used with the Pageable ROM Module and CP/M itself has been modified for either the 68B50 ACIA (“1”) or SIO/2 UART (“6”).  Note that the CP/M Monitor runs from ROM as the RC2014 is booted up, and CP/M runs from the compact flash after it has been invoked from the Monitor.
 
