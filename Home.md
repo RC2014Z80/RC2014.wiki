@@ -11,9 +11,11 @@ Welcome to the RC2014 wiki!
 * Intro to soldering 
 * Instructions for each kit / module 
 # Operation 
-* Intro to using BASIC 
-* Intro to using CP/M 
-* Intro to using SCM 
+* Using BASIC 
+* Using CP/M 
+* Using SCM 
+* Using ROMWBW 
+* Using Z88DK 
 * Using I/O ports 
 # Appendix 
 * Burning ROMs 
