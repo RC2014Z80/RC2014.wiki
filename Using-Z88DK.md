@@ -1,10 +1,10 @@
-Z88DK is a complete development toolkit for the 8080, gbz80, z80, z180, z80n and Rabbit processors.
+[__Z88DK__](https://github.com/z88dk/z88dk) is a complete development toolkit for the 8080, gbz80, z80, z180, z80n and Rabbit processors.
 
-The [Z88DK wiki](https://github.com/z88dk/z88dk/wiki) is the source for information relating to how to install and use the Z88DK generally. This resource is specific to the RC2014.
+The [Z88DK wiki](https://github.com/z88dk/z88dk/wiki) is the source for information relating to how to install and use the Z88DK generally. This wiki entry is specific to the RC2014.
 
-It contains two C compilers, an assembler / linker / librarian, data compression tools and a utility for processing the raw binaries into forms needed by specific targets.
+The Z88DK contains two C compilers, an assembler / linker / librarian, data compression tools and a utility for processing the raw binaries into forms needed by specific targets (appmake).
 
-It comes with an extensive library of functions written in assembly language that implements the C standard and many extensions. It holds the largest repository of z80 code on the internet.
+It comes with an extensive library of functions written in assembly language that implements the C standard and many extensions supporting specific target hardware. It holds the largest repository of z80 code on the Internet.
 
 Development in assembly language or C is completely integrated; projects can be 100% assembler, 100% C or any mixture of the two. The toolset treats both as first-class languages and is designed to make it very easy to mix them at will with C and asm functions being able to call each other or make use of the hand-optimized library functions.
 
@@ -14,7 +14,9 @@ The [Z88DK Installation page](https://github.com/z88dk/z88dk/wiki/installation) 
 
 Development pace within Z88DK is fairly rapid, and as such it is best to use a [git clone of the z88DK repository](https://github.com/z88dk/z88dk) and build your own installation where possible.
 
-To clone the latest nightly checked Z88DK Github package:
+Where you prefer (for MacOS or Windows platforms), the [latest nightly](http://nightly.z88dk.org/) should be installed.
+
+To clone the current Z88DK Github package:
 ```
 git clone https://github.com/z88dk/z88dk.git
 sudo apt-get install expect texinfo libxml2-dev flex bison gputils libboost-dev
@@ -48,7 +50,7 @@ A system install is not supported in this release of Z88DK.
 
 Then to install the `sdcc` compiled specifically for the Z88DK, also called `zsdcc`, these are the instructions.
 
-Check out the current development version of `sdcc`. If you already have the sdcc-code tree available from a previous checkout you can instead perform an update.
+Check out the current development version of `sdcc`. If you already have the `sdcc/sdcc-code` tree available from a previous checkout you can instead perform an update.
 
 ```
 svn checkout svn://svn.code.sf.net/p/sdcc/code/trunk@11311 sdcc-code
@@ -92,7 +94,7 @@ To verify that sdcc is usable from z88dk, try compiling [`sudoku.c`](http://z88d
 zcc +rc2014 -subtype=sio -v -m -SO3 --max-allocs-per-node200000 --c-code-in-asm --list sudoku.c -o sudoku -create-app
 ```
 
-### Using the C compiler
+### Using the C compilers
 
 Assuming we have a source code called `test.c`.
 
@@ -117,37 +119,57 @@ z80dasm --address --labels --origin=0x9000 test.bin
 
 ## Compiler
 
-The Z88DK team contributed this information to the RC2014 forum, which gives an overview of the options.
+There are two C compilers available. One C compiler is `sccz80` which is derived from small-C but z88dk's version has seen continuous development over the past 30 years so it's had most of the limitations of small-C removed. For example, floating point is supported, ANSI C declarations are supported, 8/16/32-bit integers are supported and so on.
 
-There are two C compilers. One C compiler is sccz80 which is derived from small C but z88dk's version has seen continuous development over the past 30 years so it's had most of the limitations of small C removed. For example, floating point is supported, ANSI C declarations are supported, 8/16/32-bit integers are supported and so on. It is a little short of C89 compliance with a few notable non-compliances being multi-dimensional arrays and function pointer prototyping.
+The other C compiler is a patch of `sdcc`, another open source compiler that attempts to implement subsets of C89, C99 and C11. `sdcc` is an optimizing compiler and z88dk's patch improves on sdcc's output by supplying a few Z80 bugfixes not yet incorporated into sdcc itself, providing a large number of optimised intrinisc compiler functions, and by supplying a very large set of peephole rules to further improve output.
 
-The other C compiler is a patch of sdcc, another open source compiler that attempts to implement subsets of C89, C99 and C11. sdcc is an optimizing compiler and z88dk's patch improves on sdcc's output by supplying some Z80 bugfixes not yet incorporated into sdcc itself and by supplying a very large set of peephole rules to further improve output.
+You can choose which C compiler you use by selecting the appropriate switch on the command line. In your makefile you are using `sccz80` if you use "-clib=new". To use `zsdcc`, "-clib=sdcc_ix" or "-clib=sdcc_iy" would appear in the compile line.
 
-You can choose which C compiler you use by selecting the appropriate switch on the command line. In your makefile you are using sccz80. To use sdcc, "-clib=sdcc_ix" or "-clib=sdcc_iy" would appear in the compile line.
+## Basic Usage
+A command line for compiling a C file or `.lst` file containing a simple list of mixed C and asm files can look complicated, but really it is pretty straight forward. 
+
+```
+zcc +rc2014 -subtype=hbios -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --max-allocs-per-node100000 --math32 -llib/hbios/time -llib/hbios/diskio_hbios -llib/hbios/ff @mytest.lst -o mytest -create-app
+```
+- `zcc` is the preprocessor, and is always used. Calls to the individual compilers, assembler, linker, and packager are not typical.
+- `+rc2014` is the target. Unless you're prefering the CP/M `+cpm` or HBIOS `+hbios` targets, you should always use this `+rc2014` target.
+- `-subtype=hbios` is the subtype, as described below. If it is missing, a default subtype will be selected.
+- `-clib=sdcc_iy` is the compiler and library choice. If you prefer to use `sccz80` then use `-clib=new`.
+- `-SO3` is the optimisation. Unless you're debugging the compiler, always use this maximum optimisation setting.
+- `-v` is verbose. `-vn` is silent compilation.
+- `-m` produces a map file. This is very useful to see where each label and section is located in memory.
+- `--list` produces an assembly listing of the C files and the crt.
+- `--c-code-in-asm` includes C comments in the assembly listing. This is useful to track specifically what assembly is being generated from your C. Often simple adjustments to your C can substantially improve the generated assembly. Don't use this for your final build, as some optimisations may be affected by comments interspersed within the assembly files.
+- `--max-allocs-per-node100000` defines how aggressively the `zsdcc` compiler should attempt to optimise the code. Typical values range from 3000 to 400000. Increasing the value produces better code, but the compilation time can become excessive.
+- `--math32` use the new `math32` library. The traditional `math48` library is linked by `-lm`.
+- `-llib/target/library` links a specific 3rd party library.
+- `@mytest.lst` is a file containing a simple list of C and assembly programs to be compiled and linked into one outcome. If you have only one C file `myfile.c` is then the form used instead.
+- `-o test` specifies the root of the output files. `test_CODE`, `test_DATA`, and `test_UNASSIGNED` should be generated. `test_UNASSIGNED` should have 0 bytes content; there should be nothing unassigned.
+- `-create-app` calls upon `appmake` to produce the final binary and Intel HEX files required to upload to the RC2014.
 
 ## Libraries
 
-The [classic C library](https://github.com/z88dk/z88dk/wiki/Classic-Overview) is the C library that has always shipped with z88dk. It has many crts available for it that allows compiling for a lot of target machines out of the box. The level of library support varies by target with the best supported having sprite libraries, sound, graphics, etc supplementing the standard c library. It is mostly written in machine code and has a small stdio implementation. However, at this time it cannot be used to generate ROMable code as it mixes variables with code in the output binary.
+The [classic C library](https://github.com/z88dk/z88dk/wiki/Classic-Overview) is the C library that has always shipped with z88dk. It has many `crts` available for it that allows compiling for a lot of target machines out of the box. The level of library support varies by target with the best supported having sprite libraries, sound, graphics, etc supplementing the standard C library. It is mostly written in machine code and has a small stdio implementation. However, at this time it cannot be used to generate ROMable code as it mixes variables with code in the output binary.
 
 The [new C library](https://www.z88dk.org/wiki/doku.php?id=temp:front#c_library_reference_new) is a rewrite from scratch with the intention of meeting a subset of C11 compliance. It is 100% machine code, is written to be compatible with any C compiler, and can generate ROMable code with separation of ROM and RAM data. The stdio model is object oriented and allows device drivers to be written using code inheritance from the library. Although it's not finished (it's missing disk io and non-blocking io), it is in an advanced state.
 
-The choice of C library is made on the compile line. "-clib=new", "-clib=sdcc_ix" and "-clib=sdcc_iy" all use the new C library. Anything else uses the classic C library. In order to generate ROMable code, you should really be using the new C library.
+The choice of C library is made on the compile line. `-clib=new`, `-clib=sdcc_ix` and `-clib=sdcc_iy` all use the new C library. Anything else uses the classic C library. In order to generate ROMable code, you should really be using the new C library.
 
-The sdcc_ix and sdcc_iy libraries are chosen when sdcc is the compiler and are selected between by either ”-clib=sdcc_ix” or ”-clib=sdcc_iy” on the compile line. The difference between the two is which index register the C library uses. “sdcc_ix” corresponds to the library using ix and “sdcc_iy” corresponds to the library using iy.
+The `sdcc_ix` and `sdcc_iy` libraries are chosen when `zsdcc` is the compiler and are selected between by either `-clib=sdcc_ix` or `-clib=sdcc_iy` on the compile line. The difference between the two is which index register the C library uses. `sdcc_ix` corresponds to the library using `ix` and `sdcc_iy` corresponds to the library using `iy`, leaving `ix` to the compiler to use for the stack frame pointer.
 
-It's always preferable to use the “sdcc_iy” version of the library because this gives sdcc sole use of ix for its frame pointer while the library uses iy. If “sdcc_ix” is selected, sdcc and the library must share ix which means the library must insert extra code to preserve the ix register when it is used. This means the “sdcc_iy” compile will be smaller.
+It's always preferable to use the `sdcc_iy` version of the library because this gives zsdcc sole use of `ix` for its frame pointer while the library uses iy. If `sdcc_ix` is selected, zsdcc and the library must share `ix` which means the library must insert extra code to preserve the `ix` register when it is used. This means the `sdcc_iy` compile will be smaller and faster.
 
-z88dk's C libraries are different from other development environments and compilers in that they are written in z80 (z180, z80n) assembly language, so they are more compact and faster than other libraries written in C.
+z88dk's C libraries are different from other development environments and compilers in that they are written in z80 (8080, z180, z80n) assembly language, so they are more compact and faster than other C libraries which are written in C.
+
+z88dk offers new library offers two floating point libraries. The [`math48` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math48/MATH48_MANUAL.txt) is the default ( `-lm`), and has been proven over many years. The new [`math32` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md) is written to take advantage of z180 and z80n (SpectrumNext) hardware multiply instructions (`--math32` and `--math32_fast`), and is mostly IEEE754 32-bit floating point compliant. The `zsdcc` compiler also works with 32-bit floating point numbers, and therefore the additional accuracy provided by `math48`, with a 40-bit matissa, is mostly unused.
 
 ## 3rd Party Libraries
 
 External libraries are installed using the `z88dk-lib` tool. The `z88dk-lib` function is used to install a library for the desired target. e.g. for the ff library on the rc2014 machine.
 
 ```bash
-cd ..
 z88dk-lib +rc2014 ff
 ```
-
 Some further examples of `z88dk-lib` usage.
 
 * libraries list help
@@ -158,11 +180,10 @@ z88dk-lib
 ```
 z88dk-lib +rc2014
 ```
-* remove the `libname1` `libname2` ... libraries from the rc2014 target, -f for no nagging about deleting files.
+* remove the `libname1` `libname2` ... libraries from the rc2014 target, `-f` for no nagging about deleting files.
 ```
 z88dk-lib +rc2014 -r -f libname1 libname2 ...
 ```
-
 ### Library Usage
 Once installed, the libraries can be linked against on the compile line by adding `-llib/target/library` and the include file can be found with `#include <lib/target/library.h>`.
 
@@ -170,17 +191,17 @@ A collection of [libraries relevant to the RC2014](https://github.com/feilipu/z8
 
 ## RC2014 Target
 
-The support for the RC2014 within Z88DK is extensive. To differentiate build characteristics across different hardware and software environments Z88DK uses the concept of subtypes. Depending on your interests different subtypes can be invoked.
+The support for the RC2014 within Z88DK is extensive. To differentiate build characteristics across different hardware and software environments Z88DK uses the concept of subtypes. Depending on your interest and hardware different subtypes can be invoked.
 
-Whilst the default configurations of each subtype are provided [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc), it is easy to use `#pragma` defines within your program or from the command line to change any configuration as needed.
+Whilst the default configurations of each subtype are provided [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc), it is easy to use `#pragma` defines from within your program or from the command line to change any configuration as needed.
 
-The ACIA and SIO subtypes are useful to build ROM-able code, that includes configuration and driver code for either the ACIA or SIO/2 serial hardware. There is no dependency on a monitor or other code pre-existing on your RC2014. Both require the RC2014 Classic, Mini, Micro, as a starting point, but can be configured to support all the RAM or ROM available on a RC2014 Plus or Pro as requrired.
+The ACIA and SIO subtypes are useful to build ROM-able code, that includes configuration and driver code for either the ACIA or SIO/2 serial hardware. There is no dependency on a monitor or other code pre-existing on your RC2014. Both require the RC2014 Classic, Mini, Micro, as a minimum starting point, but can be configured to support all the RAM or ROM available on a RC2014 Plus or Pro as requrired.
 
-The BASIC subtype is useful if you have a RC2014 Classic, Mini, or Micro with a BASIC ROM. As this is the minimum starting point for the RC2014 world, it is expected that quite a few people will be able to use this option, together with the hexload program, to get started in writing their own programs.
+The BASIC subtype is useful if you have a RC2014 Classic, Mini, or Micro with a BASIC ROM. As this is the minimum starting point for the RC2014 world, it is expected that quite a few people will be able to use this option, together with the [hexload](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload) program, to get started in writing their own C or assembly programs.
 
-The CPM subtype is a useful adjunct to the [Z88DK classic CPM target](https://github.com/z88dk/z88dk/wiki/Platform---CPM). It can be used to get direct access to hardware, drivers, and libraries available for the RC2014, that don't exist in the classic target. For example, the IDE drivers and FAT32 support available to the RC2014 are not found in the classic CPM target.
+The CPM subtype is a useful adjunct to the [Z88DK classic CPM target](https://github.com/z88dk/z88dk/wiki/Platform---CPM). It can be used to get direct access to hardware, drivers, and libraries available for the RC2014, that don't exist in the classic target. For example, the IDE drivers and FAT32 support available to the RC2014 new library are not found in the classic library CPM target.
 
-The HBIOS subtype is similarly an adjunt to the Z88DK HBIOS target, and can be used to provide access to RC2014 specific hardware. However as HBIOS supports most hardware available to the RC2014 there is little to distinguish these two alternatives.
+The HBIOS subtype is similarly an adjunct to the [Z88DK HBIOS target](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/target/hbios), and can be used to provide access to RC2014 specific hardware. However as HBIOS supports most hardware available to the RC2014 there is little to distinguish these two alternatives.
 
 ### ACIA
 
@@ -198,7 +219,7 @@ The Z88DK default configuration table is located [here](https://github.com/z88dk
 
 The `zcc +rc2014 -subtype=basic` subtype is designed for the RC2014 Classic, Mini, or Micro platforms and the BASIC ROM is installed.
 
-By default programs are loaded at `0x9000` to allow space between `0x8000` where RAM originates and the code origin to initially load a hexload program to support uploading the code. To provide the maximum space for code, data, bss, and heap space to `0xFFFF`, the stack is configured to start at `0x9000` and grow downwards. It is possible that the stack may overwrite the hexload program requiring it to be reloaded before a new version of your program can be loaded, but this is unlikely.
+By default programs are loaded at `0x9000` to allow space between `0x8000` where RAM originates and the code origin for BASIC and to initially load a [hexload](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload) program to support uploading the code. To provide the maximum space for code, data, bss, and heap space, code is loaded at `0x9000`, data, bss, and heap follow contiguously using RAM through to `0xFFFF`. The stack is configured to start at `0x9000` and grow downwards. It is possible that the stack may overwrite the hexload program requiring it to be reloaded before a new version of your program can be loaded, but this is unlikely.
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L169).
 
@@ -228,7 +249,7 @@ The Z88DK default configuration table is located [here](https://github.com/z88dk
 
 To use this subtype for RC2014, this is the relevant command line for the program `Test.c`.
 ```
-zcc +rc2014 -subtype=cpm -clib=sdcc_iy -SO3 -v -m --list --max-allocs-per-node100000 -llib/rc2014/ff Test.c -o Test -create-app
+zcc +rc2014 -subtype=cpm -clib=sdcc_iy -SO3 -v -m --list --max-allocs-per-node100000 --math32 -llib/rc2014/ff Test.c -o Test -create-app
 ```
 The `ff` library must be installed for the RC2014 target, and then used as shown.
 
@@ -236,7 +257,7 @@ The `ff` library must be installed for the RC2014 target, and then used as shown
 
 The `zcc +rc2014 -subtype=cpm` subtype is designed for any RC2014 running RomWBW.
 
-As is traditional, programs are loaded at `0x0100` and rely on HBIOS calls for all access to hardware.
+As is traditional, programs are loaded at `0x0100` and rely on HBIOS calls for all access to hardware. The HBIOS API is defined in the [RomWBW Architecture](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Architecture.pdf) Document.
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L117).
 
