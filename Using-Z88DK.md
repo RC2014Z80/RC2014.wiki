@@ -57,7 +57,7 @@ cd sdcc-code
 svn update
 ```
 
-You will have to apply the svn patch found in [sdcc_z88dk_patch.zip](http://z88dk.cvs.sourceforge.net/viewvc/z88dk/z88dk/libsrc/_DEVELOPMENT/sdcc_z88dk_patch.zip) and build sdcc from source. Copy `sdcc-z88dk.patch` from inside sdcc_z88dk_patch.zip into the sdcc-code directory.
+You will have to apply the patch found in [`src/zsdcc`](https://github.com/z88dk/z88dk/tree/master/src/zsdcc) and build sdcc from source. Copy [`sdcc-z88dk.patch`](https://github.com/z88dk/z88dk/blob/master/src/zsdcc/sdcc-z88dk.patch) into the `sdcc-code` directory.
 
 The supplied configuration options disables all ports other than the Z80 family ports, and turns off compilation of many libraries. This will prevent errors from completing the build process, and results in a smaller binary.
 
@@ -69,8 +69,8 @@ cd sdcc
 make
 ```
 
-Copy the patched sdcc executable to {z88dk}/bin and rename it “zsdcc”.
-Copy the sdcc preprocessor to {z88dk}/bin and rename it “zsdcpp”.
+Copy the patched `sdcc` executable to {z88dk}/bin and rename it `zsdcc`.
+Copy the `sdcpp` preprocessor executable to {z88dk}/bin and rename it `zsdcpp`.
 
 ```
 cd bin
