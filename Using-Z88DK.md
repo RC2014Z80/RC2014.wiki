@@ -89,7 +89,7 @@ You can stop here and verify the install was successful below. Keeping the sdcc 
 To verify that sdcc is usable from z88dk, try compiling [`sudoku.c`](http://z88dk.cvs.sourceforge.net/viewvc/z88dk/z88dk/libsrc/_DEVELOPMENT/EXAMPLES/sudoku.c) for the rc2014 target using sdcc:
 
 ```
-zcc +rc2014 -subtype=rom -v -m -SO3 --max-allocs-per-node200000 --c-code-in-asm --list sudoku.c  -o sudoku -create-app
+zcc +rc2014 -subtype=sio -v -m -SO3 --max-allocs-per-node200000 --c-code-in-asm --list sudoku.c  -o sudoku -create-app
 ```
 
 ### Using the C compiler
