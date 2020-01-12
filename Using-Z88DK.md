@@ -98,7 +98,6 @@ To verify that sdcc is usable from z88dk, try compiling [`sudoku.c`](http://z88d
 
 ```
 zcc +rc2014 -subtype=sio -v -m -SO3 --max-allocs-per-node200000 --c-code-in-asm --list sudoku.c -o sudoku -create-app
-
 ```
 ### Using the C compilers
 
@@ -399,7 +398,7 @@ zcc +rc2014 -subtype=hbios -clib=sdcc_iy -SO3 -v -m --list --max-allocs-per-node
 #warning - no FatFs library available
 #endif
 
-#pragma output CRT_ORG_BSS = 0x9000     // move bss origin to address 0x9000 (check map to confirm there is no overlap between data and bss sections)
+// #pragma output CRT_ORG_BSS = 0x9000     // for hbios move bss origin to address 0x9000 (check map to confirm there is no overlap between data and bss sections)
 #pragma printf = "%s %c %u %li %lu"     // enables %s, %c, %u, %li, %lu only
 
 static FIL FileIn, FileOut;         /* File object needed for each open file */
