@@ -361,7 +361,7 @@ The `time`, `diskio_hbios`, and `ff` libraries must be installed for the HBIOS t
 
 Many example programs are located in the [`EXAMPLES`](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/EXAMPLES) directory of Z88DK, and further are located [here](https://github.com/z88dk/z88dk/tree/master/examples) and further external [examples here](https://github.com/z88dk/z88dk-ext).
 
-This is one example which demonstrates a file copy, which will work under either ACIA or SIO subtypes with the IDE module or HBIOS subtype for any disk interface.
+This is one example which demonstrates a file copy, which will work under either ACIA, SIO or CPM subtypes with the RC2014 IDE module or HBIOS subtype for any disk interface.
 
 ```
 zcc +rc2014 -subtype=cpm -clib=sdcc_iy -SO3 -v -m --list --max-allocs-per-node100000 -llib/rc2014/ff fileCopyTest.c -o fileCopyTest -create-app
