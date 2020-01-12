@@ -7,3 +7,5 @@ The RomWBW ROM loads and runs the built-in operating systems directly from the R
 Pre-built [ROM images](https://github.com/wwarthen/RomWBW/tree/master/Binary) are included for all platforms. Detailed system customization is achieved by making simple modifications to a configuration file and running a build script to generate a custom ROM image. All source and build tools are included in the distribution. As distributed, the build scripts run under any modern 32 or 64 bit version of Microsoft Windows.
 
 For full details, see RomWBW [Documentation](https://github.com/wwarthen/RomWBW/tree/master/Doc) and [Releases](https://github.com/wwarthen/RomWBW/releases).
+
+RomWBW is supported by [Z88DK](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK) using either the RC2014 [CP/M subtype](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#cpm), or directly using the [HBIOS subtype](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#hbios). The HBIOS API is faster than CP/M BDOS (because it actually calls the HBOIS API), so for best performance use the HBIOS subtype.
