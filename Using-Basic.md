@@ -22,4 +22,4 @@ Ok
 ```
 You’re now running BASIC!
 
-From BASIC, you can write your own programs in paste any of a number of [example programs](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs) written in BASIC, and you can upload programs written in C or assembly to your RC2014 using the [hexload program](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload).
+From BASIC, you can write your own programs in paste any of a number of [example programs](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs) written in BASIC, and you can upload programs written in C or assembly and compiled with [Z88DK](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#basic) to your RC2014 using the [hexload program](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload).
