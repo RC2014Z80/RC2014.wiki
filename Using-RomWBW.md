@@ -8,4 +8,4 @@ Pre-built [ROM images](https://github.com/wwarthen/RomWBW/tree/master/Binary) ar
 
 For full details, see RomWBW [Documentation](https://github.com/wwarthen/RomWBW/tree/master/Doc) and [Releases](https://github.com/wwarthen/RomWBW/releases).
 
-RomWBW is supported by [Z88DK](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK) using either the RC2014 [CP/M subtype](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#cpm), or directly using the [HBIOS subtype](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#hbios). The HBIOS API is faster than CP/M BDOS (because it actually calls the HBOIS API), so for best performance use the HBIOS subtype.
+RomWBW is supported by [Z88DK](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK) using either the RC2014 [CP/M subtype](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#cpm), or directly using the [HBIOS subtype](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#hbios). The HBIOS subtype is faster than CP/M (because CP/M BDOS actually calls the HBOIS API), so for best performance use the HBIOS subtype. The HBIOS subtype also has access to FAT32 Formatted disks, so files can be shared easily with modern PCs.
