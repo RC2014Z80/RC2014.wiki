@@ -110,7 +110,7 @@ int main(void)
 }
 ```
 
-We can compile it and produce binary CODE and DATA sections. The CODE and DATA sections need to be concatenated, and then assembled into an Intel HEX file by appmake.
+We can compile it and produce binary `CODE` and `DATA` sections. The `CODE` and `DATA` sections need to be concatenated, and then assembled into an Intel HEX file by `appmake`.
 
 ```
 zcc +rc2014 -subtype=none -v -m -SO3 --max-allocs-per-node200000 --c-code-in-asm --list test.c -o test -create-app
@@ -127,7 +127,7 @@ z80dasm --address --labels --origin=0x9000 test.bin
 
 There are two C compilers available. One C compiler is `sccz80` which is derived from small-C but z88dk's version has seen continuous development over the past 30 years so it's had most of the limitations of small-C removed. For example, floating point is supported, ANSI C declarations are supported, 8/16/32-bit integers are supported and so on.
 
-The other C compiler is a patch of `sdcc`, another open source compiler that attempts to implement subsets of C89, C99 and C11. `sdcc` is an optimizing compiler and z88dk's patch improves on sdcc's output by supplying a few Z80 bugfixes not yet incorporated into sdcc itself, providing a large number of optimised intrinisc compiler functions, and by supplying a very large set of peephole rules to further improve output.
+The other C compiler is a patch of `sdcc`, another open source compiler that attempts to implement subsets of C89, C99 and C11. `sdcc` is an optimizing compiler and z88dk's patch improves on sdcc's output by supplying a few Z80 bugfixes not yet incorporated into sdcc itself, providing a large number of optimised intrinsic compiler functions, and by supplying a very large set of peephole rules to further improve output.
 
 You can choose which C compiler you use by selecting the appropriate switch on the command line. In your makefile you are using `sccz80` if you use `-clib=new`. To use `zsdcc`, `-clib=sdcc_ix` or `-clib=sdcc_iy` would appear in the compile line.
 
@@ -139,13 +139,13 @@ zcc +rc2014 -subtype=hbios -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --max
 ```
 
 - `zcc` is the preprocessor, and is always used. Calls to the individual compilers, assembler, linker, and packager are not typical.
-- `+rc2014` is the target. Unless you're prefering the CP/M `+cpm` or HBIOS `+hbios` targets, you should always use this `+rc2014` target.
+- `+rc2014` is the target. Unless you're preferring the CP/M `+cpm` or HBIOS `+hbios` targets, you should always use this `+rc2014` target.
 - `-subtype=hbios` is the subtype, as described below. If it is missing, a default subtype will be selected.
 - `-clib=sdcc_iy` is the compiler and library choice. If you prefer to use `sccz80` then use `-clib=new`.
 - `-SO3` is the optimisation. Unless you're debugging the compiler, always use this maximum optimisation setting.
 - `-v` is verbose. `-vn` is silent compilation.
 - `-m` produces a map file. This is very useful to see where each label and section is located in memory.
-- `-w` produces a warning if CODE, DATA, or BSS sections overlap.
+- `-w` produces a warning if `CODE`, `DATA`, or `BSS` sections overlap (default).
 - `--list` produces an assembly listing of the C files and the crt.
 - `--c-code-in-asm` includes C comments in the assembly listing. This is useful to track specifically what assembly is being generated from your C. Often simple adjustments to your C can substantially improve the generated assembly. Don't use this for your final build, as some optimisations may be affected by comments interspersed within the assembly files.
 - `--max-allocs-per-node100000` defines how aggressively the `zsdcc` compiler should attempt to optimise the code. Typical values range from 3000 to 400000. Increasing the value produces better code, but the compilation time can become excessive.
@@ -262,7 +262,7 @@ The HBIOS subtype is similarly an adjunct to the [Z88DK HBIOS target](https://gi
 
 The `zcc +rc2014 -subtype=acia` subtype is designed for the RC2014 Classic, Mini, or Micro platforms where RAM is located from `0x8000` and between 8kB and 32kB of ROM is located at `0x0000`, and the [MC68B50 (ACIA)](https://rc2014.co.uk/modules/serial-io/) module is installed.
 
-The ACIA subtype is intended for programs to be burnt to ROM, and provides the full configuration and drivers required to run on bare metal. Use the map file to ensure that your code does not extend beyond the end of available ROM.
+The ACIA subtype is intended for programs to be burnt to ROM, and provides the full configuration and drivers required to run on bare metal. Use the map file to ensure that your code does not extend beyond the end of available ROM. A warning has been added when your `CODE` section passes beyond `0x8000` or 32kBytes.
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L19).
 
@@ -270,7 +270,7 @@ The Z88DK default configuration table is located [here](https://github.com/z88dk
 
 The `zcc +rc2014 -subtype=sio` subtype is designed for the RC2014 Classic, Mini, or Micro platforms where RAM is located from `0x8000` and between 8kB and 32kB of ROM is located at `0x0000`, and the [SIO/2](https://rc2014.co.uk/modules/dual-serial-module-sio2/) module is installed.
 
-The SIO subtype is intended for programs to be burnt to ROM, and provides the full configuration and drivers required to run on bare metal. Use the map file to ensure that your code does not extend beyond the end of available ROM.
+The SIO subtype is intended for programs to be burnt to ROM, and provides the full configuration and drivers required to run on bare metal. Use the map file to ensure that your code does not extend beyond the end of available ROM. A warning has been added when your `CODE` section passes beyond `0x8000` or 32kBytes.
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L68).
 
@@ -278,7 +278,7 @@ The Z88DK default configuration table is located [here](https://github.com/z88dk
 
 The `zcc +rc2014 -subtype=basic` subtype is designed for the RC2014 Classic, Mini, or Micro platforms and the BASIC ROM is installed. The BASIC subtype is intended to be loaded to RAM.
 
-By default programs are loaded at `0x9000` to allow space between `0x8000` where RAM originates and the data origin for BASIC and to initially load a [hexload](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload) program to support uploading Intel Hex code. To provide the maximum space for code, data, bss, and heap space, code is loaded at `0x9000`, data, bss, and heap follow contiguously using RAM through to `0xFFFF`. The stack is configured to start at `0xFFFF` and grow downwards.
+By default programs are loaded at `0x9000` to allow space between `0x8000` where RAM originates and the data origin for BASIC and to initially load a [hexload](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload) program to support uploading Intel Hex code. To provide the maximum space for `CODE`, `DATA`, `BSS`, and heap space, `CODE` is loaded at `0x9000`, `DATA`, `BSS`, and heap follow contiguously using RAM through to `0xFFFF`. The stack is configured to start at `0xFFFF` and grow downwards.
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L169).
 
@@ -348,7 +348,7 @@ When RomWBW boots enter `M` to initialise the dbgmon. Within dbgmon use `L` to l
 
 As is traditional, programs are loaded at `0x0100` and rely on HBIOS calls for all access to hardware. The HBIOS API is defined in the [RomWBW Architecture](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Architecture.pdf) Document.
 
-The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L117).
+The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L117). A warning has been added when your DATA section passes beyond `0x8000` and would collide with the BSS section. This is because BSS section is configured to start at `0x8000`, so that HBIOS buffering restrictions are respected. The BSS section can then be moved using a `#pragma` to remove the overlap (see below).
 
 To use this subtype for RC2014, this is the relevant command line for the program `Test.c`.
 
