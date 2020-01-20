@@ -145,6 +145,7 @@ zcc +rc2014 -subtype=hbios -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --max
 - `-SO3` is the optimisation. Unless you're debugging the compiler, always use this maximum optimisation setting.
 - `-v` is verbose. `-vn` is silent compilation.
 - `-m` produces a map file. This is very useful to see where each label and section is located in memory.
+- `-w` produces a warning if CODE, DATA, or BSS sections overlap.
 - `--list` produces an assembly listing of the C files and the crt.
 - `--c-code-in-asm` includes C comments in the assembly listing. This is useful to track specifically what assembly is being generated from your C. Often simple adjustments to your C can substantially improve the generated assembly. Don't use this for your final build, as some optimisations may be affected by comments interspersed within the assembly files.
 - `--max-allocs-per-node100000` defines how aggressively the `zsdcc` compiler should attempt to optimise the code. Typical values range from 3000 to 400000. Increasing the value produces better code, but the compilation time can become excessive.
