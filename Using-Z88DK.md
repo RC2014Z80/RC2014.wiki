@@ -157,11 +157,13 @@ zcc +rc2014 -subtype=hbios -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --max
 
 ## Libraries
 
-The [classic C library](https://github.com/z88dk/z88dk/wiki/Classic-Overview) is the C library that has always shipped with z88dk. It has many `crts` available for it that allows compiling for a lot of target machines out of the box. The level of library support varies by target with the best supported having sprite libraries, sound, graphics, etc supplementing the standard C library. It is mostly written in machine code and has a small stdio implementation. However, at this time it cannot be used to generate ROMable code as it mixes variables with code in the output binary.
+The [classic C library](https://github.com/z88dk/z88dk/wiki/Classic-Overview) is the C library that has always shipped with z88dk. It has many `crts` available for it that allows compiling for a lot of target machines out of the box. The level of library support varies by target with the best supported having sprite libraries, sound, graphics, etc supplementing the standard C library. It is mostly written in machine code and has a small stdio implementation. However, at this time it cannot be used to generate ROM-able code as it mixes variables with code in the output binary.
 
-The [new C library](https://www.z88dk.org/wiki/doku.php?id=temp:front#c_library_reference_new) is a rewrite from scratch with the intention of meeting a subset of C11 compliance. It is 100% machine code, is written to be compatible with any C compiler, and can generate ROMable code with separation of ROM and RAM data. The stdio model is object oriented and allows device drivers to be written using code inheritance from the library. Although it's not finished (it is missing disk I/O and non-blocking I/O), it is in an advanced state.
+The [new C library](https://www.z88dk.org/wiki/doku.php?id=temp:front#c_library_reference_new) is a rewrite from scratch with the intention of meeting a subset of C11 compliance. It is 100% machine code, is written to be compatible with any C compiler, and can generate ROM-able code with separation of ROM and RAM data. The stdio model is object oriented and allows device drivers to be written using code inheritance from the library. Although it's not finished (it is missing disk I/O and non-blocking I/O), it is in an advanced state.
 
-The choice of C library is made on the compile line. `-clib=new`, `-clib=sdcc_ix` and `-clib=sdcc_iy` all use the new C library. Anything else uses the classic C library. In order to generate ROMable code, you should really be using the new C library.
+The RC2014 is supported by the new C library for all of its subtypes. The classic C library and the `+cpm` target, can be used with the RC2014 when it is running any implementation of CP/M. The classic C library does not support the RC2014 directly.
+
+The choice of C library is made on the compile line. `-clib=new`, `-clib=sdcc_ix` and `-clib=sdcc_iy` all use the new C library. Anything else uses the classic C library. In order to generate ROM-able code, you must be using the new C library.
 
 The `sdcc_ix` and `sdcc_iy` libraries are chosen when `zsdcc` is the compiler and are selected between by either `-clib=sdcc_ix` or `-clib=sdcc_iy` on the compile line. The difference between the two is which index register the C library uses. `sdcc_ix` corresponds to the library using `ix` and `sdcc_iy` corresponds to the library using `iy`, leaving `ix` to the compiler to use for the stack frame pointer.
 
@@ -244,7 +246,7 @@ A collection of [libraries relevant to the RC2014](https://github.com/feilipu/z8
 
 ## RC2014 Target
 
-The support for the RC2014 within Z88DK is extensive. To differentiate build characteristics across different hardware and software environments Z88DK uses the concept of subtypes. Depending on your interest and hardware different subtypes can be invoked.
+The support for the RC2014 within Z88DK is extensive. To differentiate build characteristics across different hardware and software environments Z88DK uses the concept of subtypes. Depending on your interest and hardware, different subtypes can be invoked to best support your needs.
 
 Whilst the default configurations of each subtype are provided [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc), it is easy to use `#pragma` defines from within your program or from the command line to change any configuration as needed.
 
