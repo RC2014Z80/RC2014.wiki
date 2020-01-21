@@ -322,7 +322,7 @@ The command line then includes...
 zcc +rc2014 -subtype=basic -clib=sdcc_iy  ... -o mycode -create-app
 ```
 
-The resulting Intel Hex (`mycode.ihx`) can be uploaded to the SCM monitor using instructions found in the [SCM User Guide](https://smallcomputercentral.files.wordpress.com/2018/05/scmon-v1-0-userguide-e1-0-0.pdf).
+The resulting Intel Hex (`mycode.ihx`) can be uploaded to the SCM monitor using instructions found in the [SCM User Guide](https://smallcomputercentral.files.wordpress.com/2018/05/scmon-v1-0-userguide-e1-0-0.pdf), and the program initiated using the `g 8000` command.
 
 ### CPM
 
