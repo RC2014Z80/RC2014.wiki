@@ -207,7 +207,9 @@ For `stdout`, `ttyout`, `stdpun`, `stdlst`:
 ### Floating Point
 For the RC2014, the z88dk new library offers two floating point libraries. The [`math48` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math48/MATH48_MANUAL.txt) is the default (linked using `-lm`), and has been proven correct over many years. It is usually faster than the default z88dk classic library floating point Genmath.
 
-The new [`math32` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md) is written to take advantage of z180 and z80n ([SpectrumNext](https://www.specnext.com/)) hardware multiply instructions and provides optimised software multiply options for the z80 (linked using `--math32`). It is mostly IEEE-754 32-bit floating point compliant. The `zsdcc` compiler also works with IEEE-754 32-bit floating point format. The additional computational accuracy provided by `math48`, with a 40-bit mantissa, is mostly unused by `zsdcc` which uses IEEE-754 single precision floating point with a 24-bit mantissa.
+The new [`math32` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md) is written to take advantage of z180 and z80n ([SpectrumNext](https://www.specnext.com/)) hardware multiply instructions and provides optimised software multiply options for the z80 (linked using `--math32`). It is mostly IEEE-754 32-bit floating point compliant. The `zsdcc` compiler also works with IEEE-754 32-bit floating point format.
+
+The additional computational accuracy provided by `math48`, with a 40-bit mantissa, is mostly unused by `zsdcc` which uses IEEE-754 single precision floating point with a 24-bit mantissa.
 
 The z88dk classic library provides some [performance benchmarking](https://github.com/z88dk/z88dk/wiki/Classic--Maths-Libraries) of the many floating point math libraries available for z80, including 40-bit BBC BASIC, and 32-bit and 64-bit MS BASIC found in the ROM of classic machines.
 
