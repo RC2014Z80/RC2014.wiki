@@ -312,7 +312,7 @@ Further information on preparing C programs can be found on the [hexload page](h
 
 #### SCM
 
-To use SCM with the BASIC subtype, the code origin and the stack origin need to be relocated. SCM stores its configuration data from `0xFC00` to `0xFFFF`, so our stack origin must be moved down to `0xFC00` to avoid a clash. However SCM does not use RAM at `0x8000`, so our code origin can also be moved down to `0x8000` without any issue.
+To use SCM with the [BASIC subtype](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#basic), the code origin and the stack origin need to be relocated. SCM stores its configuration data from `0xFC00` to `0xFFFF`, so our stack origin must be moved down to `0xFC00` to avoid a clash. However SCM does not use RAM at `0x8000`, so our code origin can also be moved down to `0x8000` without any issue.
 
 To make these changes to the default configuration for the BASIC subtype the following lines can be added to your C programs.
 
