@@ -215,7 +215,7 @@ The z88dk classic library provides some [performance benchmarking](https://githu
 
 In addition to the two main floating point libraries, there is an adjunct IEEE-754 half precision floating point library [`math16`](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/math/float/math16). The `math16` library is approximately 6 times faster than `math32`, but results are limited in accuracy by the format.
 
-The specialised nature of 16-bit floating point implies that `math16` is an adjunct or special purpose maths library. It can be used to accelerate the calculation of floating point, where the results are only needed to 3.5 significant decimal digits. Applications can include video games, or neural networks, for example. Either the math48 (-lm) or the math32 (--math32) libraries must be used in conjunction with math16 (--math16) to provide stdio input and output (`printf()`) capabilities.
+The specialised nature of 16-bit floating point implies that `math16` is an adjunct or special purpose maths library. It can be used to accelerate the calculation of floating point, where the results are only needed to 3.5 significant decimal digits. Applications can include video games, or neural networks, for example. Either the `math48` (`-lm`) or the `math32` (`--math32`) libraries must be used in conjunction with `math16` (`--math16`) to provide stdio input and output (`printf()`) capabilities.
 
 ## 3rd Party Libraries
 
