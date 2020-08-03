@@ -205,13 +205,17 @@ For `stdout`, `ttyout`, `stdpun`, `stdlst`:
 ```
 
 ### Floating Point
-For the RC2014, the z88dk new library offers two floating point libraries. The [`math48` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math48/MATH48_MANUAL.txt) is the default (linked using `-lm`), and has been proven correct over many years. It is usually faster than the default z88dk classic library floating point Genmath.
-
-The new [`math32` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md) is written to take advantage of z180 and z80n ([SpectrumNext](https://www.specnext.com/)) hardware multiply instructions and provides optimised software multiply options for the z80 (linked using `--math32`). It is mostly IEEE-754 32-bit floating point compliant. The `zsdcc` compiler also works with IEEE-754 32-bit floating point format.
+For the RC2014, the z88dk new library offers two main floating point libraries. The [`math48` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math48/MATH48_MANUAL.txt) is the default (linked using `-lm`), and has been proven correct over many years. It is usually faster than the default classic library floating point Genmath.
 
 The additional computational accuracy provided by `math48`, with a 40-bit mantissa, is mostly unused by `zsdcc` which uses IEEE-754 single precision floating point with a 24-bit mantissa.
 
+The new [`math32` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md) is written to take advantage of z180 and z80n ([SpectrumNext](https://www.specnext.com/)) hardware multiply instructions and provides optimised software multiply options for the z80 (linked using `--math32`). It is mostly IEEE-754 32-bit floating point compliant, but doesn't handle some exceptions according to the standard. The `zsdcc` compiler also works with IEEE-754 32-bit floating point format.
+
 The z88dk classic library provides some [performance benchmarking](https://github.com/z88dk/z88dk/wiki/Classic--Maths-Libraries) of the many floating point math libraries available for z80, including 40-bit BBC BASIC, and 32-bit and 64-bit MS BASIC found in the ROM of classic machines.
+
+In addition to the two main floating point libraries, there is an adjunct IEEE-754 half precision floating point library [`math16`](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/math/float/math16). The `math16` library is approximately 6 times faster than `math32`, but results are limited in accuracy by the format.
+
+The specialised nature of 16-bit floating point implies that `math16` is an adjunct or special purpose maths library. It can be used to accelerate the calculation of floating point, where the results are only needed to 3.5 significant decimal digits. Applications can include video games, or neural networks, for example. Either the math48 (-lm) or the math32 (--math32) libraries must be used in conjunction with math16 (--math16) to provide stdio input and output (`printf()`) capabilities.
 
 ## 3rd Party Libraries
 
