@@ -167,7 +167,7 @@ The choice of C library is made on the compile line. `-clib=new`, `-clib=sdcc_ix
 
 The `sdcc_ix` and `sdcc_iy` libraries are chosen when `zsdcc` is the compiler and are selected between by either `-clib=sdcc_ix` or `-clib=sdcc_iy` on the compile line. The difference between the two is which index register the C library uses. `sdcc_ix` corresponds to the library using `ix` and `sdcc_iy` corresponds to the library using `iy`, leaving `ix` to the compiler to use for the stack frame pointer.
 
-It's always preferable to use the `sdcc_iy` version of the library because this gives zsdcc sole use of `ix` for its frame pointer while the library uses iy. If `sdcc_ix` is selected, zsdcc and the library must share `ix` which means the library must insert extra code to preserve the `ix` register when it is used. This means the `sdcc_iy` compile will be smaller and faster.
+It's always preferable to use the `sdcc_iy` version of the library because this gives zsdcc sole use of `ix` for its frame pointer while the library uses `iy`. If `sdcc_ix` is selected, zsdcc and the library must share `ix` which means the library must insert extra code to preserve the `ix` register when it is used. This means the `sdcc_iy` compile will be smaller and faster.
 
 z88dk's C libraries are different from other development environments and compilers in that they are written in z80 (8080, z180, z80n) assembly language, so they are faster and more compact than other C libraries which are written in C.
 
@@ -216,6 +216,8 @@ The z88dk classic library provides some [performance benchmarking](https://githu
 In addition to the two main floating point libraries, there is an adjunct IEEE-754 half precision floating point library [`math16`](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/math/float/math16). The `math16` library is approximately 6 times faster than `math32`, but results are limited in accuracy by the format.
 
 The specialised nature of 16-bit floating point implies that `math16` is an adjunct or special purpose maths library. It can be used to accelerate the calculation of floating point, where the results are only needed to 3.5 significant decimal digits. Applications can include video games, or neural networks, for example. Either the `math48` (`-lm`) or the `math32` (`--math32`) libraries must be used in conjunction with `math16` (`--math16`) to provide stdio input and output (`printf()`) capabilities.
+
+With the additional APU Module, it is possible to use the [`Am9511A Floating Point library`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/am9511/readme.md), (`--am9511`), which is IEEE 32-bit compliant. The library masks the difference between the Am9511A floating point and IEEE 32-bit floating point, and the interfaces are identical to the `math32` library.
 
 ## 3rd Party Libraries
 
