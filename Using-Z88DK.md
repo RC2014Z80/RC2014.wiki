@@ -2,7 +2,7 @@
 
 The [Z88DK wiki](https://github.com/z88dk/z88dk/wiki) is the source for information relating to how to install and use the Z88DK generally. This wiki entry is specific to the RC2014.
 
-The Z88DK contains two C compilers, an assembler / linker / librarian, data compression tools and a utility for processing the raw binaries into forms needed by specific targets (appmake).
+The Z88DK contains two C compilers, an assembler / linker / librarian, data compression tools and a utility for processing the raw binaries into forms needed by specific targets (z88dk-appmake).
 
 It comes with an extensive library of functions written in assembly language that implements the C standard and many extensions supporting specific target hardware. It holds the largest repository of z80 code on the Internet.
 
@@ -58,7 +58,7 @@ Then to install the `sdcc` compiled specifically for the Z88DK, also called `zsd
 Check out the current development version of `sdcc`. If you already have the `sdcc/sdcc-code` tree available from a previous checkout you can instead perform an update.
 
 ```
-svn checkout svn://svn.code.sf.net/p/sdcc/code/trunk@11722 sdcc-code
+svn checkout svn://svn.code.sf.net/p/sdcc/code/trunk@11877 sdcc-code
 # or if you're doing this to refresh your sdcc installation...
 cd sdcc-code
 svn update
@@ -110,7 +110,7 @@ int main(void)
 }
 ```
 
-We can compile it and produce binary `CODE` and `DATA` sections. The `CODE` and `DATA` sections need to be concatenated, and then assembled into an Intel HEX file by `appmake`.
+We can compile it and produce binary `CODE` and `DATA` sections. The `CODE` and `DATA` sections need to be concatenated, and then assembled into an Intel HEX file by `z88dk-appmake`.
 
 ```
 zcc +rc2014 -subtype=none -v -m -SO3 --max-allocs-per-node200000 --c-code-in-asm --list test.c -o test -create-app
@@ -147,17 +147,17 @@ zcc +rc2014 -subtype=hbios -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --max
 - `-m` produces a map file. This is very useful to see where each label and section is located in memory.
 - `-w` produces a warning if `CODE`, `DATA`, or `BSS` sections overlap (default).
 - `--list` produces an assembly listing of the C files and the crt.
-- `--c-code-in-asm` includes C comments in the assembly listing. This is useful to track specifically what assembly is being generated from your C. Often simple adjustments to your C can substantially improve the generated assembly. Don't use this for your final build, as some optimisations may be affected by comments interspersed within the assembly files.
+- `--c-code-in-asm` includes C comments in the assembly listing. This is useful to track specifically what assembly is being generated from your C. Often simple adjustments to your C can substantially improve the generated assembly. Don't use this for your final build, as some `sccz80` optimisations may be affected by comments interspersed within the assembly files.
 - `--max-allocs-per-node100000` defines how aggressively the `zsdcc` compiler should attempt to optimise the code. Typical values range from 3000 to 400000. Increasing the value produces better code, but the compilation time can become excessive.
 - `--math32` use the new `math32` library. The traditional `math48` library is linked by `-lm`.
 - `-llib/target/library` links a specific 3rd party library.
 - `@mytest.lst` is a file containing a simple list of C and assembly programs to be compiled and linked into one outcome. If you have only one C file `myfile.c` is then the form used instead.
 - `-o test` specifies the root of the output files. `test_CODE`, `test_DATA`, and `test_UNASSIGNED` should be generated. `test_UNASSIGNED` should have 0 bytes content; there should be nothing unassigned.
-- `-create-app` calls upon `appmake` to produce the final binary and Intel HEX files required to upload to the RC2014.
+- `-create-app` calls upon `z88dk-appmake` to produce the final binary and Intel HEX files required to upload to the RC2014.
 
 ## Libraries
 
-The [classic C library](https://github.com/z88dk/z88dk/wiki/Classic-Overview) is the C library that has always shipped with z88dk. It has many `crts` available for it that allows compiling for a lot of target machines out of the box. The level of library support varies by target with the best supported having sprite libraries, sound, graphics, etc supplementing the standard C library. It is mostly written in machine code and has a small stdio implementation. However, at this time it cannot be used to generate ROM-able code as it mixes variables with code in the output binary.
+The [classic C library](https://github.com/z88dk/z88dk/wiki/Classic-Overview) is the C library that has always shipped with z88dk. It has many `crts` available for it that allows compiling for a lot of target machines out of the box. The level of library support varies by target with the best supported having sprite libraries, sound, graphics, etc. supplementing the standard C library. It is mostly written in machine code and has a small stdio implementation. However, at this time it cannot be used to generate ROM-able code as it mixes variables with code in the output binary.
 
 The [new C library](https://www.z88dk.org/wiki/doku.php?id=temp:front#c_library_reference_new) is a rewrite from scratch with the intention of meeting a subset of C11 compliance. It is 100% machine code, is written to be compatible with any C compiler, and can generate ROM-able code with separation of ROM and RAM data. The stdio model is object oriented and allows device drivers to be written using code inheritance from the library. Although it's not finished (it is missing disk I/O and non-blocking I/O), it is in an advanced state.
 
@@ -217,7 +217,7 @@ In addition to the two main floating point libraries, there is an adjunct IEEE-7
 
 The specialised nature of 16-bit floating point implies that `math16` is an adjunct or special purpose maths library. It can be used to accelerate the calculation of floating point, where the results are only needed to 3.5 significant decimal digits. Applications can include video games, or neural networks, for example. Either the `math48` (`-lm`) or the `math32` (`--math32`) libraries must be used in conjunction with `math16` (`--math16`) to provide stdio input and output (`printf()`) capabilities.
 
-With the additional APU Module, it is possible to use the [`Am9511A Floating Point library`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/am9511/readme.md), (`--am9511`), which is IEEE 32-bit compliant. The library masks the difference between the Am9511A floating point and IEEE 32-bit floating point, and the interfaces are identical to the `math32` library.
+With the additional [APU Module](https://www.tindie.com/products/semachthemonkey/rc2014-am9511a-apu-arithmetic-processor/), it is possible to use the [`Am9511A Floating Point library`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/am9511/readme.md), (linked with `--am9511`), which is IEEE 32-bit compliant. The library masks the difference between the Am9511A floating point hardware and IEEE 32-bit floating point, and the API interfaces are identical to the `math32` library.
 
 ## 3rd Party Libraries
 
@@ -258,7 +258,7 @@ The support for the RC2014 within Z88DK is extensive. To differentiate build cha
 
 Whilst the default configurations of each subtype are provided [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc), it is easy to use `#pragma` defines from within your program or from the command line to change any configuration as needed.
 
-The ACIA and SIO subtypes are useful to build ROM-able code, that includes configuration and driver code for either the ACIA or SIO/2 serial hardware. There is no dependency on a monitor or other code pre-existing on your RC2014. Both require the RC2014 Classic, Mini, Micro, as a minimum starting point, but can be configured to support all the RAM or ROM available on a RC2014 Plus or Pro as requrired.
+The ACIA and SIO subtypes are useful to build ROM-able code, that includes configuration and driver code for either the ACIA or SIO/2 serial hardware. There is no dependency on a monitor or other code pre-existing on your RC2014. Both require the RC2014 Classic, Mini, Micro, as a minimum starting point, but can be configured to support all the RAM or ROM available on a RC2014 Plus or Pro as required.
 
 The BASIC subtype is useful if you have a RC2014 Classic, Mini, or Micro with a BASIC ROM. As this is the minimum starting point for the RC2014 world, it is expected that quite a few people will be able to use this option, together with the [hexload](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload) program, to get started in writing their own C or assembly programs.
 
@@ -268,23 +268,23 @@ The CPM subtype is a useful adjunct to the [Z88DK classic CPM target](https://gi
 
 The HBIOS subtype is similarly an adjunct to the [Z88DK HBIOS target](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/target/hbios), and can be used to provide access to RC2014 specific hardware. However as HBIOS supports most hardware available to the RC2014 there is little to distinguish these two alternatives.
 
-### ACIA
+### ACIA Subtype
 
 The `zcc +rc2014 -subtype=acia` subtype is designed for the RC2014 Classic, Mini, or Micro platforms where RAM is located from `0x8000` and between 8kB and 32kB of ROM is located at `0x0000`, and the [MC68B50 (ACIA)](https://rc2014.co.uk/modules/serial-io/) module is installed.
 
-The ACIA subtype is intended for programs to be burnt to ROM, and provides the full configuration and drivers required to run on bare metal. Use the map file to ensure that your code does not extend beyond the end of available ROM. A warning has been added when your `CODE` section passes beyond `0x8000` or 32kBytes.
+The __ACIA subtype is intended for programs to be burnt to ROM__, and provides the full configuration and drivers required to run on bare metal. Use the map file to ensure that your code does not extend beyond the end of available ROM. A warning has been added when your `CODE` section passes beyond `0x8000` or 32kBytes.
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L19).
 
-### SIO
+### SIO Subtype
 
 The `zcc +rc2014 -subtype=sio` subtype is designed for the RC2014 Classic, Mini, or Micro platforms where RAM is located from `0x8000` and between 8kB and 32kB of ROM is located at `0x0000`, and the [SIO/2](https://rc2014.co.uk/modules/dual-serial-module-sio2/) module is installed.
 
-The SIO subtype is intended for programs to be burnt to ROM, and provides the full configuration and drivers required to run on bare metal. Use the map file to ensure that your code does not extend beyond the end of available ROM. A warning has been added when your `CODE` section passes beyond `0x8000` or 32kBytes.
+The __SIO subtype is intended for programs to be burnt to ROM__, and provides the full configuration and drivers required to run on bare metal. Use the map file to ensure that your code does not extend beyond the end of available ROM. A warning has been added when your `CODE` section passes beyond `0x8000` or 32kBytes.
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L68).
 
-### BASIC
+### BASIC Subtype
 
 The `zcc +rc2014 -subtype=basic` subtype is designed for the RC2014 Classic, Mini, or Micro platforms and the BASIC ROM is installed. The BASIC subtype is intended to be loaded to RAM.
 
@@ -301,7 +301,7 @@ zcc +rc2014 -subtype=basic -SO3 --max-allocs-per-node200000 sudoku.c -o sudoku -
 Or for [`umchess.c`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/EXAMPLES/umchess.c) :
 
 ```
-zcc +rc2014 -subtype=basic -SO3 --max-allocs-per-node200000 umchess.c -o umchess -lm --fsigned-char -create-app
+zcc +rc2014 -subtype=basic -SO3 --max-allocs-per-node200000 --math32 umchess.c -o umchess --fsigned-char -create-app
 ```
 
 This will create an IHEX file with the origin at `0x9000`, which can be loaded into the RAM of the RC2014 using the ['hexload'](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload) BASIC program with the standard RC2014 BASIC ROM.
@@ -327,12 +327,12 @@ To make these changes to the default configuration for the BASIC subtype the fol
 The command line then includes...
 
 ```
-zcc +rc2014 -subtype=basic -clib=sdcc_iy  ... -o mycode -create-app
+zcc +rc2014 -subtype=basic -clib=sdcc_iy  ... mycode.c -o mycode -create-app
 ```
 
 The resulting Intel Hex (`mycode.ihx`) can be uploaded to the SCM monitor using instructions found in the [SCM User Guide](https://smallcomputercentral.files.wordpress.com/2018/05/scmon-v1-0-userguide-e1-0-0.pdf), and the program initiated using the `g 8000` command.
 
-### CPM
+### CPM Subtype
 
 The `zcc +rc2014 -subtype=cpm` subtype is designed for any RC2014 running CP/M.
 
@@ -350,7 +350,7 @@ zcc +rc2014 -subtype=cpm -clib=sdcc_iy -SO3 -v -m --list --max-allocs-per-node10
 
 The `ff` library must be installed for the RC2014 target, and then used as shown.
 
-### HBIOS
+### HBIOS Subtype
 
 The `zcc +rc2014 -subtype=hbios` subtype is designed for any RC2014 running RomWBW.  The HBIOS subtype is intended to be loaded to RAM using the dbgmon provided by RomWBW.
 
