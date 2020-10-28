@@ -173,7 +173,7 @@ z88dk's C libraries are different from other development environments and compil
 
 ### Standard I/O
 
-The standard I/O library ` #include <stdio.h>` provides console output for either one or two serial interfaces, depending on the hardware configuration. For the ACIA subtype `stdin`, `stdout`, and `stderr` are provided. For SIO and HBIOS subtypes `ttyin`, `ttyout`, and `ttyerr` are added on the second serial terminal. The CP/M subtype provides `stdrdr`, `stdpun`, `stdlst` to reference the CP/M reader, punch and list devices respectively.
+The standard I/O library ` #include <stdio.h>` provides console output for either one or two serial interfaces, depending on the hardware configuration. For the ACIA and BASIC subtypes `stdin`, `stdout`, and `stderr` are provided. For SIO and HBIOS subtypes `ttyin`, `ttyout`, and `ttyerr` are added on the second serial terminal. The CP/M subtype provides `stdrdr`, `stdpun`, `stdlst` to reference the CP/M reader, punch and list devices respectively.
 
 Terminal attributes can be controlled by modifying the [`rc2014_rules.inc`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/rc2014_rules.inc) file, according to the instructions here.
 
