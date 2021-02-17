@@ -236,7 +236,9 @@ It typically takes more than 145 cycles to achieve the same outcome.
 If we take an example of using the `outp()` callee function:
 
 ```C
-outp(__IO_ROM_TOGGLE,$01);
+<z80.h>
+
+z80_outp(__IO_ROM_TOGGLE,$01);
 ```
 The resulting assembly looks like this:
 
