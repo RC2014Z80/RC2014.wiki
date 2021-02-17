@@ -384,7 +384,7 @@ To make these changes to the default configuration for the BASIC subtype the fol
 
 ```C
 #pragma output CRT_ORG_CODE = 0x8000
-#pragma output CRT_REGISTER_SP = 0xFC00
+#pragma output REGISTER_SP = 0xFC00
 ```
 [Pragmas](https://github.com/z88dk/z88dk/wiki/Classic--Pragmas) can also be done from the command line, but it is usually more convenient to do it once in the program file.
 
