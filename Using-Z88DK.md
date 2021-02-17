@@ -212,8 +212,8 @@ This takes 18 cycles to output a byte, typically.
 Example of writing `0x01` to the RC2014 ROM toggle port, and then reading the ACIA status register, and using the compiler to do this.
 
 ```C
-[<arch.h>](https://github.com/z88dk/z88dk/blob/master/include/_DEVELOPMENT/sdcc/arch.h)    // brings in the [predefined RC2014 standard ports](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/config_rc2014.h) from the target build.
-[<arch/rc2014.h>](https://github.com/z88dk/z88dk/blob/master/include/_DEVELOPMENT/sdcc/arch/rc2014.h)   // defines __sfr for these ports (special function registers)
+<arch.h>  // brings in the predefined RC2014 standard ports from the target build.
+<arch/rc2014.h>  // defines __sfr for these ports (special function registers)
 
 uint8_t status;
 
@@ -221,21 +221,18 @@ io_rom_toggle = 1;    // writes 0x01 to the port
 status = io_acia_status;     // reads the ACIA status port
 ```
 
-[<arch.h>](https://github.com/z88dk/z88dk/blob/master/include/_DEVELOPMENT/sdcc/arch.h)    // brings in the [predefined RC2014 standard ports](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/config_rc2014.h) from the target build.
-[<arch/rc2014.h>](https://github.com/z88dk/z88dk/blob/master/include/_DEVELOPMENT/sdcc/arch/rc2014.h)   // defines __sfr for these ports (special function registers)
 You can also do this via the standard C `inp()` and `outp()` functions, but it is much much slower.
-It typicall takes more than 133 cycles to achieve the same outcome.
+It typically takes more than 129 cycles to achieve the same outcome.
 
 If we take an example of using the `outp()` callee function, the resulting assembly looks like this:
 
 ```asm
 ; in the C program
-ld h,0  ; 7
 ld l,(ix+*)  ;19
-ld c,* ; 7
-call [_z80_outp_callee](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/z80/c/sdcc/z80_outp_callee.asm) ; 17
+ld bc,*  ; 10
+call _z80_outp_callee  ; 17
 
-[_z80_outp_callee](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/z80/c/sdcc/z80_outp_callee.asm):
+_z80_outp_callee:
   pop af  ;10
   pop bc  ;10
   dec sp  ;6
@@ -244,7 +241,7 @@ call [_z80_outp_callee](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVEL
   ld l,h  ;4
   jp asm_z80_outp ;10
 
-[asm_z80_outp](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/z80/z80/asm_z80_outp.asm):
+asm_z80_outp:
 ; enter : bc = port
 ; l = data
 ; uses : none
