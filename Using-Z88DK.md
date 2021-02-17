@@ -209,7 +209,7 @@ For `stdout`, `ttyout`, `stdpun`, `stdlst`:
 z88dk has the standard `inp()` and `outp()` functions for compliance, but there's a much faster method described in the [SDCC Manual](http://sdcc.sourceforge.net/doc/sdccman.pdf) in section 3.5.2, which we use almost exclusively. The compiler recognises the special function register ports and generates `in a,(*)` and `out (*),a` (or the relevant register where the info is to be accessed) directly.
 This takes 18 cycles to output a byte, typically.
 
-Example of writing `0x01` to the RC2014 ROM toggle port, and then reading the ACIA status register, and using the compiler to do this.
+Example of writing `0x01` to the RC2014 ROM toggle port, and then reading the ACIA status register, and using the compiler to do this:
 
 ```C
 <arch.h>  // brings in the predefined RC2014 standard ports from the target build.
@@ -221,15 +221,32 @@ io_rom_toggle = 1;    // writes 0x01 to the port
 status = io_acia_status;     // reads the ACIA status port
 ```
 
-You can also do this via the standard C `inp()` and `outp()` functions, but it is much much slower.
-It typically takes more than 129 cycles to achieve the same outcome.
+Generates assembly like this:
 
-If we take an example of using the `outp()` callee function, the resulting assembly looks like this:
+```asm
+ld a,$01  ; 7
+out (__IO_ROM_TOGGLE),a  ; 11
+in a,(__IO_ACIA_STATUS_REGISTER)
+ld (ix+*),a
+```
+
+You can also do this via the standard C `inp()` and `outp()` functions, but it is much much slower.
+It typically takes more than 145 cycles to achieve the same outcome.
+
+If we take an example of using the `outp()` callee function:
+
+```C
+outp(__IO_ROM_TOGGLE,$01);
+```
+The resulting assembly looks like this:
 
 ```asm
 ; in the C program
-ld l,(ix+*)  ;19
-ld bc,*  ; 10
+ld h,$01  ;7
+push hl  ;11
+inc sp ; 6
+ld hl,__IO_ROM_TOGGLE  ; 10
+push hl  ; 11
 call _z80_outp_callee  ; 17
 
 _z80_outp_callee:
