@@ -14,7 +14,7 @@ The [Z88DK Installation page](https://github.com/z88dk/z88dk/wiki/installation) 
 
 Development pace within Z88DK is fairly rapid, and as such it is best to use a [git clone of the z88DK repository](https://github.com/z88dk/z88dk) and build your own installation where possible.
 
-Where you prefer (for MacOS or Windows platforms), the [latest nightly build](http://nightly.z88dk.org/) should be installed. The nightly build contains a ready made `zsdcc`, so there is no need to separately build it following below instructions.
+Where you prefer (for MacOS or Windows platforms), the [latest nightly build](http://nightly.z88dk.org/) should be installed. The nightly build contains a ready made `z88dk-zsdcc`, so there is no need to separately build it following below instructions.
 
 To clone the current Z88DK Github package:
 
@@ -53,7 +53,7 @@ export ZCCCFG=${HOME}/z88dk/lib/config
 
 A system install is not supported in this release of Z88DK.
 
-Then to install the `sdcc` compiled specifically for the Z88DK, also called `zsdcc`, these are the instructions.
+Then to install the `sdcc` compiled specifically for the Z88DK, also called `z88dk-zsdcc`, these are the instructions.
 
 Check out the current development version of `sdcc`. If you already have the `sdcc/sdcc-code` tree available from a previous checkout you can instead perform an update.
 
@@ -76,13 +76,13 @@ cd sdcc
 make
 ```
 
-Copy the patched `sdcc` executable to {z88dk}/bin and rename it `zsdcc`.
-Copy the `sdcpp` preprocessor executable to {z88dk}/bin and rename it `zsdcpp`.
+Copy the patched `sdcc` executable to {z88dk}/bin and rename it `z88dk-zsdcc`.
+Copy the `sdcpp` preprocessor executable to {z88dk}/bin and rename it `z88dk-zsdcpp`.
 
 ```
 cd bin
-cp sdcc {z88dk}/bin/zsdcc
-cp sdcpp {z88dk}/bin/zsdcpp
+cp sdcc {z88dk}/bin/z88dk-zsdcc
+cp sdcpp {z88dk}/bin/z88dk-zsdcpp
 ```
 
 Undo the patch.
@@ -125,30 +125,31 @@ z80dasm --address --labels --origin=0x9000 test.bin
 
 ## Compiler
 
-There are two C compilers available. One C compiler is `sccz80` which is derived from small-C but z88dk's version has seen continuous development over the past 30 years so it's had most of the limitations of small-C removed. For example, floating point is supported, ANSI C declarations are supported, 8/16/32-bit integers are supported and so on.
+There are two C compilers available. One C compiler is `z88dk-sccz80` which is derived from small-C but z88dk's version has seen continuous development over the past 30 years so it's had most of the limitations of small-C removed. For example, floating point is supported, ANSI C declarations are supported, 8/16/32-bit integers are supported and so on.
 
 The other C compiler is a patch of `sdcc`, another open source compiler that attempts to implement subsets of C89, C99 and C11. `sdcc` is an optimizing compiler and z88dk's patch improves on sdcc's output by supplying a few Z80 bugfixes not yet incorporated into sdcc itself, providing a large number of optimised intrinsic compiler functions, and by supplying a very large set of peephole rules to further improve output.
 
-You can choose which C compiler you use by selecting the appropriate switch on the command line. In your makefile you are using `sccz80` if you use `-clib=new`. To use `zsdcc`, `-clib=sdcc_ix` or `-clib=sdcc_iy` would appear in the compile line.
+You can choose which C compiler you use by selecting the appropriate switch on the command line. In your makefile you are using `z88dk-sccz80` if you use `-clib=new`. To use `z88dk-zsdcc`, `-clib=sdcc_ix` or `-clib=sdcc_iy` would appear in the compile line.
 
 ## Basic Usage
 A command line for compiling a C file or `.lst` file containing a simple list of mixed C and asm files can look complicated, but really it is pretty straight forward. 
 
 ```
-zcc +rc2014 -subtype=hbios -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --max-allocs-per-node100000 --math32 -llib/hbios/time -llib/hbios/diskio_hbios -llib/hbios/ff @mytest.lst -o mytest -create-app
+zcc +rc2014 -subtype=hbios -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --fverbose-asm --max-allocs-per-node100000 --math32 -llib/hbios/time -llib/hbios/diskio_hbios -llib/hbios/ff @mytest.lst -o mytest -create-app
 ```
 
 - `zcc` is the preprocessor, and is always used. Calls to the individual compilers, assembler, linker, and packager are not typical.
 - `+rc2014` is the target. Unless you're preferring the CP/M `+cpm` or HBIOS `+hbios` targets, you should always use this `+rc2014` target.
 - `-subtype=hbios` is the subtype, as described below. If it is missing, a default subtype will be selected.
-- `-clib=sdcc_iy` is the compiler and library choice. If you prefer to use `sccz80` then use `-clib=new`.
+- `-clib=sdcc_iy` is the compiler and library choice. If you prefer to use `z88dk-sccz80` compiler then use `-clib=new`.
 - `-SO3` is the optimisation. Unless you're debugging the compiler, always use this maximum optimisation setting.
 - `-v` is verbose. `-vn` is silent compilation.
 - `-m` produces a map file. This is very useful to see where each label and section is located in memory.
 - `-w` produces a warning if `CODE`, `DATA`, or `BSS` sections overlap (default).
 - `--list` produces an assembly listing of the C files and the crt.
-- `--c-code-in-asm` includes C comments in the assembly listing. This is useful to track specifically what assembly is being generated from your C. Often simple adjustments to your C can substantially improve the generated assembly. Don't use this for your final build, as some `sccz80` optimisations may be affected by comments interspersed within the assembly files.
-- `--max-allocs-per-node100000` defines how aggressively the `zsdcc` compiler should attempt to optimise the code. Typical values range from 3000 to 400000. Increasing the value produces better code, but the compilation time can become excessive.
+- `--c-code-in-asm` includes C comments in the assembly listing. This is useful to track specifically what assembly is being generated from your C. Often simple adjustments to your C can substantially improve the generated assembly. Don't use this for your final build, as some peephole optimisations will be affected by comments interspersed within the assembly files.
+- `--fverbose-asm` produces verbose assembly listings when `--list` is added. Don't use this for your final build, as some peephole optimisations will be affected by comments interspersed within the assembly files.
+- `--max-allocs-per-node100000` defines how aggressively the `z88dk-zsdcc` compiler should attempt to optimise the code. Typical values range from 3000 to 400000. Increasing the value produces better code, but the compilation time can become excessive.
 - `--math32` use the new `math32` library. The traditional `math48` library is linked by `-lm`.
 - `-llib/target/library` links a specific 3rd party library.
 - `@mytest.lst` is a file containing a simple list of C and assembly programs to be compiled and linked into one outcome. If you have only one C file `myfile.c` is then the form used instead.
@@ -165,7 +166,7 @@ The RC2014 is supported by the new C library for all of its subtypes. The classi
 
 The choice of C library is made on the compile line. `-clib=new`, `-clib=sdcc_ix` and `-clib=sdcc_iy` all use the new C library. Anything else uses the classic C library. In order to generate ROM-able code, you must be using the new C library.
 
-The `sdcc_ix` and `sdcc_iy` libraries are chosen when `zsdcc` is the compiler and are selected between by either `-clib=sdcc_ix` or `-clib=sdcc_iy` on the compile line. The difference between the two is which index register the C library uses. `sdcc_ix` corresponds to the library using `ix` and `sdcc_iy` corresponds to the library using `iy`, leaving `ix` to the compiler to use for the stack frame pointer.
+The `sdcc_ix` and `sdcc_iy` libraries are chosen when `z88dk-zsdcc` is the compiler and are selected between by either `-clib=sdcc_ix` or `-clib=sdcc_iy` on the compile line. The difference between the two is which index register the C library uses. `sdcc_ix` corresponds to the library using `ix` and `sdcc_iy` corresponds to the library using `iy`, leaving `ix` to the compiler to use for the stack frame pointer.
 
 It's always preferable to use the `sdcc_iy` version of the library because this gives zsdcc sole use of `ix` for its frame pointer while the library uses `iy`. If `sdcc_ix` is selected, zsdcc and the library must share `ix` which means the library must insert extra code to preserve the `ix` register when it is used. This means the `sdcc_iy` compile will be smaller and faster.
 
@@ -271,9 +272,9 @@ asm_z80_outp:
 ### Floating Point
 For the RC2014, the z88dk new library offers two main floating point libraries. The [`math48` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math48/MATH48_MANUAL.txt) is the default (linked using `-lm`), and has been proven correct over many years. It is usually faster than the default classic library floating point Genmath.
 
-The additional computational accuracy provided by `math48`, with a 40-bit mantissa, is mostly unused by `zsdcc` which uses IEEE-754 single precision floating point with a 24-bit mantissa.
+The additional computational accuracy provided by `math48`, with a 40-bit mantissa, is mostly unused by `z88dk-zsdcc` which uses IEEE-754 single precision floating point with a 24-bit mantissa.
 
-The new [`math32` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md) is written to take advantage of z180 and z80n ([SpectrumNext](https://www.specnext.com/)) hardware multiply instructions and provides optimised software multiply options for the z80 (linked using `--math32`). It is mostly IEEE-754 32-bit floating point compliant, but doesn't handle some exceptions according to the standard. The `zsdcc` compiler also works with IEEE-754 32-bit floating point format.
+The new [`math32` library](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md) is written to take advantage of z180 and z80n ([SpectrumNext](https://www.specnext.com/)) hardware multiply instructions and provides optimised software multiply options for the z80 (linked using `--math32`). It is mostly IEEE-754 32-bit floating point compliant, but doesn't handle some exceptions according to the standard. The `z88dk-zsdcc` compiler also works with IEEE-754 32-bit floating point format.
 
 The z88dk classic library provides some [performance benchmarking](https://github.com/z88dk/z88dk/wiki/Classic--Maths-Libraries) of the many floating point math libraries available for z80, including 40-bit BBC BASIC, and 32-bit and 64-bit MS BASIC found in the ROM of classic machines.
 
