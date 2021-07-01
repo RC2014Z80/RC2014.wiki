@@ -58,7 +58,7 @@ Then to install the `sdcc` compiled specifically for the Z88DK, also called `z88
 Check out the current development version of `sdcc`. If you already have the `sdcc/sdcc-code` tree available from a previous checkout you can instead perform an update.
 
 ```
-svn checkout svn://svn.code.sf.net/p/sdcc/code/trunk@12036 sdcc-code
+svn checkout svn://svn.code.sf.net/p/sdcc/code/trunk@12419 sdcc-code
 # or if you're doing this to refresh your sdcc installation...
 cd sdcc-code
 svn update
@@ -66,13 +66,13 @@ svn update
 
 You will have to apply the patch found in [`src/zsdcc`](https://github.com/z88dk/z88dk/tree/master/src/zsdcc) and build sdcc from source. Copy [`sdcc-z88dk.patch`](https://github.com/z88dk/z88dk/blob/master/src/zsdcc/sdcc-z88dk.patch) into the `sdcc-code` directory.
 
-The supplied configuration options disables all ports other than the Z80 family ports, and turns off compilation of many libraries. This will prevent errors from completing the build process, and results in a smaller binary.
+The supplied configuration options below disables all ports other than the Z80 family ports, and turns off compilation of many unnecessary libraries and tools. This will also prevent potential errors from completing the build process, and results in a smaller compiler binary.
 
 ```
 cd sdcc-code/sdcc
 patch -p0 < ../sdcc-z88dk.patch
 cd sdcc
-./configure --disable-mcs51-port --disable-avr-port --disable-ds390-port --disable-ds400-port --disable-hc08-port --disable-pic-port --disable-pic14-port --disable-pic16-port --disable-stm8-port --disable-tlcs90-port --disable-s08-port --disable-pdk14-port --disable-pdk15-port --disable-pdk16-port --disable-ucsim --disable-device-lib --disable-packihx
+./configure --disable-ds390-port --disable-ds400-port --disable-hc08-port --disable-s08-port --disable-mcs51-port --disable-pic-port --disable-pic14-port --disable-pic16-port --disable-tlcs90-port --disable-xa51-port --disable-stm8-port --disable-pdk13-port --disable-pdk14-port --disable-pdk15-port --disable-pdk16-port   --disable-r2k-port --disable-r2ka-port --disable-r3ka-port --disable-ucsim --disable-device-lib --disable-packihx
 make
 ```
 
