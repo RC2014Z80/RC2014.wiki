@@ -377,6 +377,44 @@ To ensure there is no conflict with BASIC, the initial `Memory top?` question sh
 
 Further information on preparing C programs can be found on the [hexload page](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload#how-to-prepare-c-programs).
 
+If using the [NASCOM BASIC Version here](https://github.com/RC2014Z80/RC2014/tree/master/ROMs/HexLoadr), the Z80 RST vectors are directed to a jump table starting at `0x8000`. This allows the user to redirect the RST instructions to a routine of choice.
+
+For example if the user wants to use `RST20` for their own program, then the following C can be used.
+
+
+```C
+#include <cpu.h>
+
+#define Z80_VECTOR_BASE $8000
+
+// whole RST table for reference
+#define RST_00_ADDR     Z80_VECTOR_BASE+$01
+#define RST_08_ADDR     Z80_VECTOR_BASE+$05
+#define RST_10_ADDR     Z80_VECTOR_BASE+$09
+#define RST_18_ADDR     Z80_VECTOR_BASE+$0D
+#define RST_20_ADDR     Z80_VECTOR_BASE+$11
+#define RST_28_ADDR     Z80_VECTOR_BASE+$15
+#define RST_30_ADDR     Z80_VECTOR_BASE+$19
+#define INT_INT0_ADDR   Z80_VECTOR_BASE+$1D
+#define INT_NMI_ADDR    Z80_VECTOR_BASE+$21
+
+void my_rst_20_function(void);
+
+int main(void)
+{
+  uint16_t volatile * const interrupt_vector = (uint16_t *) RST_20_ADDR;
+  * interrupt_vector = (uint16_t) my_rst_20_function;
+
+  return 0;
+}
+
+void my_rst_20_function(void)
+{
+    return;
+}
+
+```
+
 #### SCM
 
 To use SCM with the [BASIC subtype](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#basic), the code origin and the stack origin need to be relocated. SCM stores its configuration data from `0xFC00` to `0xFFFF`, so our stack origin must be moved down to `0xFC00` to avoid a clash. However SCM does not use RAM at `0x8000`, so our code origin can also be moved down to `0x8000` without any issue.
