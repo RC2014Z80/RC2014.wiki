@@ -395,6 +395,8 @@ For example if the user wants to use `RST20` for their own program, then the fol
 #define RST_20_ADDR     Z80_VECTOR_BASE+$11
 #define RST_28_ADDR     Z80_VECTOR_BASE+$15
 #define RST_30_ADDR     Z80_VECTOR_BASE+$19
+#define RST_38_ADDR     Z80_VECTOR_BASE+$1D
+
 #define INT_INT0_ADDR   Z80_VECTOR_BASE+$1D
 #define INT_NMI_ADDR    Z80_VECTOR_BASE+$21
 
