@@ -213,8 +213,8 @@ This takes 18 cycles to output a byte, typically.
 Example of writing `0x01` to the RC2014 ROM toggle port, and then reading the ACIA status register, and using the compiler to do this:
 
 ```C
-<arch.h>  // brings in the predefined RC2014 standard ports from the target build.
-<arch/rc2014.h>  // defines __sfr for these ports (special function registers)
+#include <arch.h>  // brings in the predefined RC2014 standard ports from the target build.
+#include <arch/rc2014.h>  // defines __sfr for these ports (special function registers)
 
 uint8_t status;
 
@@ -237,7 +237,7 @@ It typically takes more than 145 cycles to achieve the same outcome.
 If we take an example of using the `outp()` callee function:
 
 ```C
-<z80.h>
+#include <z80.h>
 
 z80_outp(__IO_ROM_TOGGLE,$01);
 ```
