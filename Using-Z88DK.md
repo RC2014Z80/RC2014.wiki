@@ -27,6 +27,8 @@ This will create a populated z88dk directory in the current working directory.
 
 To succeed in building the `z80svg` graphics tool you need the `libxml2` library to be previously installed, although its absence will not prevent the rest of the kit from building.
 
+Check the installation page for a complete set of dependencies required to be installed before building.
+
 Then to build  the z88dk, just type:
 
 ```
@@ -71,8 +73,7 @@ The supplied configuration options below disables all ports other than the Z8
 ```
 cd sdcc-code/sdcc
 patch -p0 < ../sdcc-z88dk.patch
-cd sdcc
-./configure --disable-ds390-port --disable-ds400-port --disable-hc08-port --disable-s08-port --disable-mcs51-port --disable-pic-port --disable-pic14-port --disable-pic16-port --disable-tlcs90-port --disable-xa51-port --disable-stm8-port --disable-pdk13-port --disable-pdk14-port --disable-pdk15-port --disable-pdk16-port   --disable-r2k-port --disable-r2ka-port --disable-r3ka-port --disable-ucsim --disable-device-lib --disable-packihx
+./configure --disable-ds390-port --disable-ds400-port --disable-hc08-port --disable-s08-port --disable-mcs51-port --disable-pic-port --disable-pic14-port --disable-pic16-port --disable-tlcs90-port --disable-xa51-port --disable-stm8-port --disable-pdk13-port --disable-pdk14-port --disable-pdk15-port --disable-pdk16-port --disable-mos6502-port --disable-mos65c02-port --disable-r2k-port --disable-ucsim --disable-device-lib --disable-packihx
 make
 ```
 
@@ -88,7 +89,6 @@ cp sdcpp {z88dk}/bin/z88dk-zsdcpp
 Undo the patch.
 
 ```
-cd ..
 patch -Rp0 < ../sdcc-z88dk.patch
 ```
 
@@ -113,7 +113,7 @@ int main(void)
 We can compile it and produce binary `CODE` and `DATA` sections. The `CODE` and `DATA` sections need to be concatenated, and then assembled into an Intel HEX file by `z88dk-appmake`.
 
 ```
-zcc +rc2014 -subtype=none -v -m -SO3 --max-allocs-per-node200000 --c-code-in-asm --list test.c -o test -create-app
+zcc +rc2014 -v -m -SO3 --max-allocs-per-node200000 --c-code-in-asm --list test.c -o test -create-app
 ```
 
 The binary code can be checked by installing and then using a disassembler z80dasm
@@ -141,7 +141,7 @@ zcc +rc2014 -subtype=basic -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --fve
 - `zcc` is the preprocessor, and is always used. Calls to the individual compilers, assembler, linker, and packager are not typical.
 - `+rc2014` is the target. Unless you're preferring the CP/M `+cpm` or HBIOS `+hbios` targets, you should always use this `+rc2014` target.
 - `-subtype=basic` is the subtype, as described below. If it is missing, a default subtype will be selected.
-- `-clib=sdcc_iy` is the compiler and library choice (`sdcc_iy` is the default). If you prefer to use `z88dk-sccz80` compiler then use `-clib=new`.
+- `-clib=sdcc_iy` is the compiler and library choice (`sdcc_iy` is the default and can be ommited). If you prefer to use `z88dk-sccz80` compiler then use `-clib=new`.
 - `-SO3` is the optimisation. Unless you're debugging the compiler, always use this maximum optimisation setting.
 - `-v` is verbose. `-vn` is silent compilation.
 - `-m` produces a map file. This is very useful to see where each label and section is located in memory.
@@ -333,6 +333,8 @@ The CPM subtype is a useful adjunct to the [Z88DK classic CPM target](https://gi
 
 The HBIOS subtype is similarly an adjunct to the [Z88DK HBIOS target](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/target/hbios), and can be used to provide access to RC2014 specific hardware. However as HBIOS supports most hardware available to the RC2014 there is little to distinguish these two alternatives.
 
+Additionally, subtypes for the [8085 CPU Module](https://www.tindie.com/products/feilipu/8085-cpu-module-pcb/) have been developed. These are `basic85` for MS Basic for 8085, and for the ACIA Serial Module `acia85`.
+
 ### ACIA Subtype
 
 The `zcc +rc2014 -subtype=acia` subtype is designed for the RC2014 Classic, Mini, or Micro platforms where RAM is located from `0x8000` and between 8kB and 32kB of ROM is located at `0x0000`, and the [MC68B50 (ACIA)](https://rc2014.co.uk/modules/serial-io/) module is installed.
@@ -443,6 +445,8 @@ The `zcc +rc2014 -subtype=cpm` subtype is designed for any RC2014 running CP/M.
 
 The CP/M subtype is intended to be run from RAM, and resulting binaries `mycode.bin` or `mycode.com` can be transferred to the RC2014 using `XMODEM` (for example) and stored to disk as `MYCODE.COM` and then run from the CP/M command line. Alternatively `mycode.ihx` files can be transferred using `PIP`, and then converted to `.COM` on the RC2014 using `LOAD`, or `MLOAD`.
 
+There is also the z88dk standard CP/M target which is more useful where the CP/M file system is going to be used. It is accessed by `zcc +cpm -subtype=default`.
+
 As is traditional, programs are loaded at `0x0100` and rely on BDOS calls for all access to hardware. This subtype doesn't have direct access to a file system as the new library doesn't currently support file I/O. To use file I/O in a CP/M application it is necessary to either: use the +cpm target and classic library, or use the [ChaN FatFS library](https://github.com/feilipu/z88dk-libraries/tree/master/ff) and the [RC2014 IDE module](https://www.tindie.com/products/Semachthemonkey/8255-based-ide-disk-drive-interface-for-rc2014/) for direct access to FAT32 formatted CF or IDE drives.
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L218).
@@ -463,7 +467,7 @@ When RomWBW boots enter `M` to initialise the dbgmon. Within dbgmon use `L` to l
 
 As is traditional, programs are loaded at `0x0100` and rely on HBIOS calls for all access to hardware. The HBIOS API is defined in the [RomWBW Architecture](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Architecture.pdf) Document.
 
-The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L117). A warning has been added when your DATA section passes beyond `0x8000` and would collide with the BSS section. This is because BSS section is configured to start at `0x8000`, so that HBIOS buffering restrictions are respected. The BSS section can then be moved using a `#pragma` to remove the overlap (see below).
+The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L166). A warning has been added when your DATA section passes beyond `0x8000` and would collide with the BSS section. This is because BSS section is configured to start at `0x8000`, so that HBIOS buffering restrictions are respected. The BSS section can then be moved using a `#pragma` to remove the overlap (see below).
 
 To use this subtype for RC2014, this is the relevant command line for the program `Test.c`.
 
