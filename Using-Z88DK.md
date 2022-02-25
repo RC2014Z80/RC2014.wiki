@@ -10,7 +10,7 @@ Development in assembly language or C is completely integrated; projects can be 
 
 ## Installation
 
-The [Z88DK Installation page](https://github.com/z88dk/z88dk/wiki/installation) has full instructions on how to install the compilers and environment.
+The [Z88DK Installation page](https://github.com/z88dk/z88dk/wiki/installation) has full instructions on how to install the compilers and environment. Follow that first as it is more likely to be up to date and acccurate.
 
 Development pace within Z88DK is fairly rapid, and as such it is best to use a [git clone of the z88DK repository](https://github.com/z88dk/z88dk) and build your own installation where possible.
 
