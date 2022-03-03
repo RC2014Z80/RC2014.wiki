@@ -1,4 +1,4 @@
-[__Z88DK__](https://github.com/z88dk/z88dk) is a complete development toolkit for the 8080, gbz80, z80, z180, z80n and Rabbit processors.
+[__Z88DK__](https://github.com/z88dk/z88dk) is a complete development toolkit for the 8080, 8085, gbz80, z80, z180, z80n and Rabbit processors.
 
 The [Z88DK wiki](https://github.com/z88dk/z88dk/wiki) is the source for information relating to how to install and use the Z88DK generally. This wiki entry is specific to the RC2014.
 
@@ -170,7 +170,7 @@ The `sdcc_ix` and `sdcc_iy` libraries are chosen when `z88dk-zsdcc` is the compi
 
 It's always preferable to use the `sdcc_iy` version of the library because this gives zsdcc sole use of `ix` for its frame pointer while the library uses `iy`. If `sdcc_ix` is selected, zsdcc and the library must share `ix` which means the library must insert extra code to preserve the `ix` register when it is used. This means the `sdcc_iy` compile will be smaller and faster.
 
-z88dk's C libraries are different from other development environments and compilers in that they are written in z80 (8080, z180, z80n) assembly language, so they are faster and more compact than other C libraries which are written in C.
+z88dk's C libraries are different from other development environments and compilers in that they are written in z80 (8080, 8085, z180, z80n) assembly language, so they are faster and more compact than other C libraries which are written in C.
 
 ### Standard I/O
 
