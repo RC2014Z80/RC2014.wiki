@@ -425,12 +425,6 @@ void my_rst_20_function(void)
 
 ```
 
-### BASIC85 Subtype
-
-The `zcc +rc2014 -subtype=basic85` subtype is designed for the RC2014 Classic, Mini, or Micro platforms equipped with a 8085 CPU Module, and the BASIC ROM is installed. The BASIC subtype is intended to be loaded to RAM.
-
-It is otherwise similar to the BASIC subtype.
-
 #### SCM
 
 To use SCM with the [BASIC subtype](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#basic), the code origin and the stack origin need to be relocated. SCM stores its configuration data from `0xFC00` to `0xFFFF`, so our stack origin must be moved down to `0xFC00` to avoid a clash. However SCM does not use RAM at `0x8000`, so our code origin can also be moved down to `0x8000` without any issue.
@@ -450,6 +444,12 @@ zcc +rc2014 -subtype=basic -clib=sdcc_iy  ... mycode.c -o mycode -create-app
 ```
 
 The resulting Intel Hex (`mycode.ihx`) can be uploaded to the SCM monitor using instructions found in the [SCM User Guide](https://smallcomputercentral.files.wordpress.com/2018/05/scmon-v1-0-userguide-e1-0-0.pdf), and the program initiated using the `g 8000` command.
+
+### BASIC85 Subtype
+
+The `zcc +rc2014 -subtype=basic85` subtype is designed for the RC2014 Classic, Mini, or Micro platforms equipped with a 8085 CPU Module, and the BASIC ROM is installed. The BASIC subtype is intended to be loaded to RAM.
+
+It is otherwise similar to the BASIC subtype.
 
 ### CPM Subtype
 
