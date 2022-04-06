@@ -343,6 +343,12 @@ The __ACIA subtype is intended for programs to be burnt to ROM__, and provides t
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L19).
 
+### ACIA85 Subtype
+
+The `zcc +rc2014 -subtype=acia85` subtype is designed for the RC2014 Classic, Mini, or Micro platforms equipped with a 8085 CPU Module, where RAM is located from `0x8000` and between 8kB and 32kB of ROM is located at `0x0000`, and the [MC68B50 (ACIA)](https://rc2014.co.uk/modules/serial-io/) module is installed.
+
+It is otherwise similar to the ACIA subtype.
+
 ### SIO Subtype
 
 The `zcc +rc2014 -subtype=sio` subtype is designed for the RC2014 Classic, Mini, or Micro platforms where RAM is located from `0x8000` and between 8kB and 32kB of ROM is located at `0x0000`, and the [SIO/2](https://rc2014.co.uk/modules/dual-serial-module-sio2/) module is installed.
@@ -418,6 +424,12 @@ void my_rst_20_function(void)
 }
 
 ```
+
+### BASIC85 Subtype
+
+The `zcc +rc2014 -subtype=basic85` subtype is designed for the RC2014 Classic, Mini, or Micro platforms equipped with a 8085 CPU Module, and the BASIC ROM is installed. The BASIC subtype is intended to be loaded to RAM.
+
+It is otherwise similar to the BASIC subtype.
 
 #### SCM
 
