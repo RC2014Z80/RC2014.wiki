@@ -457,8 +457,6 @@ The `zcc +rc2014 -subtype=cpm` subtype is designed for any RC2014 running CP/M.
 
 The CP/M subtype is intended to be run from RAM, and resulting binaries `mycode.bin` or `mycode.com` can be transferred to the RC2014 using `XMODEM` (for example) and stored to disk as `MYCODE.COM` and then run from the CP/M command line. Alternatively `mycode.ihx` files can be transferred using `PIP`, and then converted to `.COM` on the RC2014 using `LOAD`, or `MLOAD`.
 
-There is also the z88dk standard CP/M target which is more useful where the CP/M file system is going to be used. It is accessed by `zcc +cpm -subtype=default`.
-
 As is traditional, programs are loaded at `0x0100` and rely on BDOS calls for all access to hardware. This subtype doesn't have direct access to a file system as the new library doesn't currently support file I/O. To use file I/O in a CP/M application it is necessary to either: use the +cpm target and classic library, or use the [ChaN FatFS library](https://github.com/feilipu/z88dk-libraries/tree/master/ff) and the [RC2014 IDE module](https://www.tindie.com/products/Semachthemonkey/8255-based-ide-disk-drive-interface-for-rc2014/) for direct access to FAT32 formatted CF or IDE drives.
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L218).
@@ -469,7 +467,9 @@ To use this subtype for RC2014, this is the relevant command line for the progra
 zcc +rc2014 -subtype=cpm -clib=sdcc_iy -SO3 -v -m --list --max-allocs-per-node100000 --math32 -llib/rc2014/ff Test.c -o Test -create-app
 ```
 
-The `ff` library must be installed for the RC2014 target, and then used as shown.
+The [ChaN FATFS library](https://github.com/feilipu/z88dk-libraries/tree/master/ff) `ff` must be installed for the RC2014 target, and then used as shown.
+
+As noted above, to access the CP/M file system it is necessary to use the the [z88dk standard CP/M target](https://github.com/z88dk/z88dk/wiki/Platform---CPM). It is accessed by `zcc +cpm -subtype=default`.
 
 ### HBIOS Subtype
 
