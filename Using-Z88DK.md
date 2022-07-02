@@ -29,11 +29,12 @@ To succeed in building the `z80svg` graphics tool you need the `libxml2` library
 
 Check the installation page for a complete set of dependencies required to be installed before building.
 
-Then to build  the z88dk, just type:
+Then to build  the z88dk (with `z88dk-zsdcc`), just type:
 
 ```
 cd z88dk
 git submodule update --init --recursive
+export BUILD_SDCC=1
 chmod 777 build.sh
 ./build.sh
 ```
@@ -55,15 +56,15 @@ export ZCCCFG=${HOME}/z88dk/lib/config
 
 A system install is not supported in this release of Z88DK.
 
-Then to install the `sdcc` compiled specifically for the Z88DK, also called `z88dk-zsdcc`, these are the instructions.
+Then to install the `sdcc` compiled specifically for the Z88DK, also called `z88dk-zsdcc`, these are the instructions. If you exported the `export BUILD_SDCC=1` in the previous step, then `z88dk-zsdcc` will have already been built for you and you do not need to do this step.
 
 Check out the current development version of `sdcc`. If you already have the `sdcc/sdcc-code` tree available from a previous checkout you can instead perform an update.
 
 ```
-svn checkout svn://svn.code.sf.net/p/sdcc/code/trunk@12419 sdcc-code
+svn checkout svn://svn.code.sf.net/p/sdcc/code/trunk@13131 sdcc-code
 # or if you're doing this to refresh your sdcc installation...
 cd sdcc-code
-svn update
+svn update -r 13131
 ```
 
 You will have to apply the patch found in [`src/zsdcc`](https://github.com/z88dk/z88dk/tree/master/src/zsdcc) and build sdcc from source. Copy [`sdcc-z88dk.patch`](https://github.com/z88dk/z88dk/blob/master/src/zsdcc/sdcc-z88dk.patch) into the `sdcc-code` directory.
@@ -123,13 +124,15 @@ sudo apt install z80dasm
 z80dasm --address --labels --origin=0x9000 test.bin
 ```
 
+Or the [z88dk disassembler](https://github.com/z88dk/z88dk/wiki/Tool-z88dk-dis) `z88dk-dis` can be used.
+
 ## Compiler
 
 There are two C compilers available. One C compiler is `z88dk-sccz80` which is derived from small-C but z88dk's version has seen continuous development over the past 30 years so it's had most of the limitations of small-C removed. For example, floating point is supported, ANSI C declarations are supported, 8/16/32-bit integers are supported and so on.
 
 The other C compiler is a patch of `sdcc`, another open source compiler that attempts to implement subsets of C89, C99 and C11. `sdcc` is an optimizing compiler and z88dk's patch improves on sdcc's output by supplying a few Z80 bugfixes not yet incorporated into sdcc itself, providing a large number of optimised intrinsic compiler functions, and by supplying a very large set of peephole rules to further improve output.
 
-You can choose which C compiler you use by selecting the appropriate switch on the command line. In your makefile you are using `z88dk-sccz80` if you use `-clib=new`. To use `z88dk-zsdcc`, `-clib=sdcc_ix` or `-clib=sdcc_iy` would appear in the compile line.
+You can choose which C compiler you use by selecting the appropriate switch on the command line. In your command line you are using `z88dk-sccz80` if you use `-clib=new`. To use `z88dk-zsdcc`, `-clib=sdcc_ix` or `-clib=sdcc_iy` would appear in the compile command line.
 
 ## Basic Usage
 A command line for compiling a C file or `.lst` file containing a simple list of mixed C and asm files can look complicated, but really it is pretty straight forward. 
@@ -147,8 +150,8 @@ zcc +rc2014 -subtype=basic -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --fve
 - `-m` produces a map file. This is very useful to see where each label and section is located in memory.
 - `-w` produces a warning if `CODE`, `DATA`, or `BSS` sections overlap (default).
 - `--list` produces an assembly listing of the C files and the crt.
-- `--c-code-in-asm` includes C comments in the assembly listing. This is useful to track specifically what assembly is being generated from your C. Often simple adjustments to your C can substantially improve the generated assembly. Don't use this for your final build, as some peephole optimisations will be affected by comments interspersed within the assembly files.
-- `--fverbose-asm` produces verbose assembly listings when `--list` is added. Don't use this for your final build, as some peephole optimisations will be affected by comments interspersed within the assembly files.
+- `--c-code-in-asm` includes C comments in the assembly listing. This is useful to track specifically what assembly is being generated from your C. Often simple adjustments to your C can substantially improve the generated assembly. __Don't use this for your final build__, as some peephole optimisations will be affected by comments interspersed within the assembly files.
+- `--fverbose-asm` produces verbose assembly listings when `--list` is added. __Don't use this for your final build__, as some peephole optimisations will be affected by comments interspersed within the assembly files.
 - `--max-allocs-per-node100000` defines how aggressively the `z88dk-zsdcc` compiler should attempt to optimise the code. Typical values range from 3000 to 400000. Increasing the value produces better code, but the compilation time can become excessive.
 - `--math32` use the IEEE `math32` library. The traditional `math48` library is linked by `-lm`. The APU Module library is `--am9511`.
 - `-llib/target/library` links a specific 3rd party library.
