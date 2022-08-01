@@ -210,10 +210,11 @@ For `stdout`, `ttyout`, `stdpun`, `stdlst`:
 
 ### Hardware I/O
 
-z88dk has the standard `inp()` and `outp()` functions for compliance, but there's a much faster method described in the [SDCC Manual](http://sdcc.sourceforge.net/doc/sdccman.pdf) in section 3.5.2, which we use almost exclusively. The compiler recognises the special function register ports and generates `in a,(*)` and `out (*),a` (or the relevant register where the info is to be accessed) directly.
-This takes 18 cycles to output a byte, typically.
+z88dk has the standard `inp()` and `outp()` functions for compliance, but there's a much faster method described in the [SDCC Manual](http://sdcc.sourceforge.net/doc/sdccman.pdf) in section 3.5.2, which we use almost exclusively. The compiler recognises the special function register `__sfr` ports and generates `in a,(*)` and `out (*),a` (or the relevant register where the info is to be accessed) directly. This takes 18 cycles to output a byte, typically.
 
-Example of writing `0x01` to the RC2014 ROM toggle port, and then reading the ACIA status register, and using the compiler to do this:
+The [special function register ports defined for the RC2014](https://github.com/z88dk/z88dk/blob/master/include/_DEVELOPMENT/proto/arch/rc2014.h) are listed here.
+
+An example of writing `0x01` to the RC2014 ROM toggle port, and then reading the ACIA status register, and using the compiler to do this:
 
 ```C
 #include <arch.h>  // brings in the predefined RC2014 standard ports from the target build.
