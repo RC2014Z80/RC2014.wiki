@@ -2,4 +2,4 @@ The Telemark Assembler (TASM) is a table driven cross assembler for the MS-DOS a
 
 The [TASM User Manual](https://github.com/feilipu/NASCOM_BASIC_4.7/blob/master/TASM31/The%20Telemark%20Assembler%20Manual.pdf) describes how to use it.
 
-TASM v3.2 is used by RomWBW on 32 bit Windows. [TASM v3.1](https://github.com/feilipu/NASCOM_BASIC_4.7/tree/master/TASM31) can be used in a 16 bit DOSBOX on Linux environments. There is no relevant difference between these two versions.
+TASM v3.2 is used by RomWBW on 32 bit Windows. [TASM v3.1](https://github.com/feilipu/NASCOM_BASIC_4.7/tree/master/TASM31) can be used in a 16 bit DOSBOX on Linux environments. There is no relevant functional differences between these two build versions.
