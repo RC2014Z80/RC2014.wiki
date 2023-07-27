@@ -76,15 +76,14 @@ The supplied configuration options below disables all ports other than the Z8
 ```
 cd sdcc-code/sdcc
 patch -p0 < ../sdcc-z88dk.patch
-./configure --disable-ds390-port --disable-ds400-port --disable-hc08-port --disable-s08-port --disable-mcs51-port --disable-pic-port --disable-pic14-port --disable-pic16-port --disable-tlcs90-port --disable-xa51-port --disable-stm8-port --disable-pdk13-port --disable-pdk14-port --disable-pdk15-port --disable-pdk16-port --disable-mos6502-port --disable-mos65c02-port --disable-r2k-port --disable-non-free --disable-device-lib --disable-ucsim --disable-packihx --disable-sdcpp --disable-sdcdb --disable-sdbinutil --prefix=`pwd`/sdcc-install
+./configure --disable-ds390-port --disable-ds400-port --disable-hc08-port --disable-s08-port --disable-mcs51-port --disable-pic-port --disable-pic14-port --disable-pic16-port --disable-tlcs90-port --disable-xa51-port --disable-stm8-port --disable-pdk13-port --disable-pdk14-port --disable-pdk15-port --disable-pdk16-port --disable-mos6502-port --disable-mos65c02-port --disable-r2k-port --disable-non-free --disable-device-lib --disable-ucsim --disable-packihx --disable-sdcpp --disable-sdcdb --disable-sdbinutil
 make all
-make install
 ```
 
-Copy the patched `sdcc` executable to {z88dk}/bin and rename it `z88dk-zsdcc`.
+Copy the patched `sdcc` executable built in the `src` directory to {z88dk}/bin and rename it `z88dk-zsdcc`.
 
 ```
-cp sdcc-install/bin/sdcc  ~/z88dk/bin/z88dk-zsdcc
+cp src/sdcc  ~/z88dk/bin/z88dk-zsdcc
 ```
 
 Undo the patch.
