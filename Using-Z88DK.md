@@ -58,7 +58,7 @@ A system install is not supported in this release of Z88DK.
 
 ### Building sdcc for z88dk
 
-Then to install the `sdcc` compiled specifically for the Z88DK, also called `z88dk-zsdcc`, these are the instructions. If you exported the `export BUILD_SDCC=1` in the previous step, then `z88dk-zsdcc` will have already been built for you and you do not need to do this step.
+To install the `sdcc` compiled specifically for the Z88DK, also called `z88dk-zsdcc`, these are the instructions. If you exported the `export BUILD_SDCC=1` in the previous step, then `z88dk-zsdcc` will have already been built for you and you do not need to do this step.
 
 Check out the current development version of `sdcc`. If you already have the `sdcc/sdcc-code` tree available from a previous checkout you can instead perform an update.
 
