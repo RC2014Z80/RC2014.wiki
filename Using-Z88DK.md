@@ -80,7 +80,7 @@ patch -p0 < ../sdcc-z88dk.patch
 make all
 ```
 
-Copy the patched `sdcc` executable built in the `src` directory to {z88dk}/bin and rename it `z88dk-zsdcc`.
+Copy the patched `sdcc` executable built in the `src` directory to `{z88dk}/bin` and rename it `z88dk-zsdcc`.
 
 ```
 cp src/sdcc  ~/z88dk/bin/z88dk-zsdcc
