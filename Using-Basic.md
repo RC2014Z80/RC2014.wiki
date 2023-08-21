@@ -1,25 +1,132 @@
-Microsoft BASIC 4.7 comes in 2 variations for the RC2014; 32k or 56k.  The 32k BASIC will run on the RC2014 Mini, RC2014 Classic, RC2014 Plus and RC2014 Pro, but 56k BASIC will only run on a RC2014 Pro or an expanded Classic or Plus.
+# RC2014 MS BASIC v4.7, (C) 1978 Microsoft
 
-This particular implementation was modified from Nascom 2 BASIC by Grant Searle and has been used here with his kind permission.  The hardware specific code from the Nascom implemention has been stripped out to form a more generic BASIC, and a few extra commands have been added in.  Details on this can be found on [Grant Searles website here](http://searle.hostei.com/grant/z80/SimpleZ80.html#RomBasic).
+The standard MS Basic ROM works with the __Mini__, __Mini II__, __Micro__, and __Classic__ versions of the RC2014, with 32kB of RAM.
 
-The source code can be found here for the [32k BASIC](http://searle.hostei.com/grant/z80/SimpleZ80_32K.html) (“R”) and here for the [56k BASIC](http://searle.hostei.com/grant/z80/SimpleZ80.html#RomFiles) (“K”)as used in the RC2014 Mini and RC2014 Classic – both of which use a 68B50 ACIA.  The serial routine for the SIO/2 found in the RC2014 Plus and RC2014 Pro has been modified from Grants code and this can be downloaded from the [Factory ROM GitHub](https://github.com/RC2014Z80/RC2014/tree/master/ROMs/Factory) page, designated as “2” for 32k and “4” for 56k.
+Alternate versions of the MS Basic ROM v4.7 supporting the RC2014 64kB RAM Module, and the Am9511A APU Module can be found [here](https://github.com/feilipu/NASCOM_BASIC_4.7).
 
-The original Nascom 2 BASIC manual can be found [here](http://www.nascomhomepage.com/pdf/Basic.pdf).
+The RC2014 ACIA 6850B serial interface is configured to use __115200 baud with 8n2__. The interface is interrupt driven serial I/O, and the receive interface has a 255 byte software buffer, together with optimised buffer management supporting the 68C50 ACIA receive double buffer. Receive hardware (RTS) flow control is provided. The ACIA transmit interface is also buffered, with direct cut-through when the 63 byte software buffer is empty, to ensure that the CPU is not held in wait state during serial transmission.
 
-When you first boot in to BASIC, you are greeted with
+Also, this MS BASIC ROM provides both an Intel HEX uploading function and an `RST`, `INT0`, and `NMI` RAM Jump Table, starting at `0x8000`. The Intel HEX upload function allows you to upload Assembly or compiled C programs, and then run them as described below. The Jump Table allows reconfiguration of important instruction jump destinations, that would otherwise be fixed by ROM.
 
-```
-Z80 SBC By Grant Searle
+The goal of the Intel HEX uploading function addition to standard MS Basic is to load an arbitrary program in Intel HEX format into an arbitrary location in the z80 address space, and allow you to start and use your program from MS Basic. Your program can be created in assembler, or in C, provided the code is available in Intel HEX format.
+
+Additional BASIC statements `MEEK I,J` and `MOKE I` have been added, which allow convenient editing of small assembly programs from the BASIC command line.
+
+## Start up debugging
+
+On initial power up, or on `RESET`, there is a `BEL` (`0x07`) character output from the serial port. If you have a terminal supporting `BEL` you will hear it. Otherwise check that `0x07` is being transmitted by looking at the characters received. If you do not hear or see `BEL` then it is likely that your terminal is not properly configured, or that the Z80 Module, ACIA Serial Module, or ROM Module has a fault.
+
+Immediately following a RAM Module sanity check will ensure that the serial port can be fully initialised, and then BASIC loaded. If the RAM Module sanity check fails a character will be continually output, which can be used to infer what is causing the problem. Seeing either `0xFF` or `0x00` would infer that there is no RAM in the required location. Other values infer that there is a problem with the address lines or data lines.
+
+Otherwise, by entering `C` or `W` on your keyboard, you should see this start up message on your terminal the BASIC prompt `Ok`.
+
+```bash
+RC2014 - MS Basic Loader
+z88dk - feilipu
+
+Cold | Warm start (C|W) ? C
 
 Memory top?
-```
-Simply hit return to accept the full amount of memory.  You will then see the following prompt
-```
-Z80 BASIC Ver 4.7b
+Z80 BASIC Ver 4.7c
 Copyright (C) 1978 by Microsoft
-56958 Bytes free          (or 32382 Bytes free for 32k BASIC)
-Ok
-```
-You’re now running BASIC!
+31948 Bytes free
 
-From here, you can write your own BASIC programs, or paste in any of a number of [example programs](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs) written in BASIC, and you can upload programs written in C or assembly and compiled with [Z88DK](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#basic) to your RC2014 using the [hexload program](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload).
+Ok
+
+```
+
+# Assembly (or compiled C) Program Usage
+
+Please refer to [Appendix D of the NASCOM 2 Basic Manual](https://github.com/feilipu/NASCOM_BASIC_4.7/blob/master/NASCOM_Basic_Manual.pdf) for information on loading and running Assembly Language programs.
+
+The `MEEK I,J` and `MOKE I` statements can be used to hand edit assembly programs, where `I` is the address of interest as a signed integer, and `J` is the number of 16 byte blocks to display. `MOKE` byte entry can be skipped with carriage return, and the function is exited with `CTRL C`. For manually entered assembly programs the user program address needs to be manually entered into the `USRLOC` address `0x8204` using `DOKE`.
+
+Address entry can also be converted from HEX to signed integer using the `&` HEX prefix, i.e. in `MOKE &9000` `0x9000` is converted to `−28672` by use of the `&` prefix which is simpler than calculating this signed 16 bit integer by hand, and `MEEK &9000,&10` will tabulate and print 16 blocks of 16 bytes of memory from memory address `0x9000`.
+
+### Usage Example
+
+<a href="https://raw.githubusercontent.com/feilipu/NASCOM_BASIC_4.7/master/HexLoadr-v1.0.png" target="_blank"><img src="https://raw.githubusercontent.com/feilipu/NASCOM_BASIC_4.7/master/HexLoadr-v1.0.png"/></a>
+
+## Using `HLOAD` for uploading compiled and assembled programs.
+
+1. Select the preferred origin `.ORG` for your arbitrary program, and assemble a HEX file using your preferred assembler, or compile a C program using z88dk. One option is to use the [Zen assembler](https://github.com/feilipu/NASCOM_BASIC_4.7/tree/master/rc2014_Zen) for BASIC. For the RC2014 32kB suitable code origins commence from `0x8400`, and the default origin for z88dk RC2014 is `0x9000` (which allows some remaining space for BASIC small programs).
+
+2. At the BASIC interpreter type `HLOAD`, then the command will initiate and look for your program's Intel HEX formatted information on the serial interface.
+
+3. Using a serial terminal, upload the HEX file for your arbitrary program that you prepared in Step 1, using the Linux `cat` utility or similar. If desired the python `slowprint.py` program can also be used for this purpose. `python slowprint.py > /dev/ttyUSB0 < myprogram.hex` or `cat > /dev/ttyUSB0 < myprogram.hex`. The RC2014 serial interface can absorb full rate uploads, so using `slowprint.py` is now an unnecessary precaution.
+
+4. Once the final line of the HEX code is read into memory, `HLOAD` will return to NASCOM Basic with `ok`. The `HLOAD` statement automatically configures the BASIC `USRLOC` to be the first address contained in the Intel HEX file.
+
+5. Start your program by typing `PRINT USR(0)`, or `? USR(0)`, or other variant if you have an input parameter to pass to your program.
+
+The `HLOAD` program can be exited without uploading a valid file by typing `:` followed by `CR CR CR CR CR CR` or any other characters.
+
+The top of BASIC memory can be readjusted by using the `RESET` statement, when required. `RESET` is functionally equivalent to a restart.
+
+## USR Jump Address & Parameter Access
+
+For the RC2014 with 32k Nascom Basic the `USRLOC` loaded user program address is located at `0x8204`.
+
+Your assembly program can receive a 16 bit parameter passed in from the function by calling `DEINT` at `0x0AE1`. The parameter is stored in register pair `DE`.
+
+When your assembly program is finished it can return a 16 bit parameter stored in `A` (MSB) and `B` (LSB) by jumping to `ABPASS` which is located at `0x1274`.
+
+Note that these address of these functions can also be read from `0x024B` for `DEINT` and `0x024D` for `ABPASS`, as noted in the NASCOM Basic Manual.
+
+``` asm
+                                ; from Nascom Basic Symbol Tables
+DEINT           .EQU    $0AE1   ; Function DEINT to get USR(x) into DE registers
+ABPASS          .EQU    $1274   ; Function ABPASS to put output into AB register for return
+
+
+                .ORG    9000H   ; your code origin, for example
+                CALL    DEINT   ; get the USR(x) argument in DE
+
+                                ; your code here
+
+                JP      ABPASS  ; return the 16 bit value to USR(x). Note JP not CALL
+```
+
+## RST locations
+
+For convenience for assembly language programming using this MS Basic ROM, the serial Tx and Rx routines are reachable from your program by calling the `RST` instructions from your assembly program.
+
+* Tx: `RST 08` expects a byte to transmit in the `a` register. Preserves `HL`, `DE`, and `BC`, and all alternate registers.
+* Rx: `RST 10` returns a received byte in the `a` register, and will block (loop) until it has a byte to return.  Preserves `HL`, `DE`, and `BC`, and all alternate registers.
+* Rx Check: `RST 18` will immediately return the number of bytes in the Rx buffer (0 if buffer empty) in the `a` register.  Preserves `HL`, `DE`, and `BC`, and all alternate registers.
+* Unused: `RST 20`, `RST 28`, `RST 30` are available to the user.
+* INT: `RST 38` is used by the ACIA 68B50 Serial Device through the IM1 `INT` location.
+* NMI: `NMI` is unused and is available to the user.
+
+All `RST nn` targets can be rewritten in a `JP` table originating at `0x8000` in RAM. This allows the use of debugging tools and reorganising the efficient `RST` instructions as needed. Check the source to see the address of each `RST xx`. By default, if not defined, the unused `RST nn` targets return a `?UF Error` code. For more information on configuring and using the `RST nn` targets [refer to the example in the Wiki](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#basic-subtype).
+
+## Notes
+
+Note that your C or assembly program and the `USRLOC` address setting will remain in place through a RC2014 Warm Reset, provided you prevent BASIC from initialising the RAM locations you have used. Also, you can reload your assembly program to the same RAM location through multiple Warm Resets, without reprogramming the `USRLOC` jump.
+
+Any BASIC programs loaded will also remain in place during a Warm Reset.
+
+Issuing the `RESET` keyword will clear the RC2014 RAM, and provide an option to return the original memory size. `RESET` is functionally equivalent to a restart.
+
+The standard MS Basic `WIDTH` statement has been extended to support setting the comma column screen width using `WIDTH I,J` where `I` is the screen width, and `J` is the comma column screen width.
+
+# Credits
+
+Derived from the work of @fbergama and @foxweb at RC2014.
+https://github.com/RC2014Z80/RC2014/blob/master/ROMs/hexload/hexload.asm
+
+Derived from the work of Grant Searle.
+The HEX number handling updates to the original BASIC within this file are copyright (C) Grant Searle
+http://searle.wales/
+
+# Copyright
+
+NASCOM ROM BASIC Ver 4.7, (C) 1978 Microsoft
+Scanned from source published in 80-BUS NEWS from Vol 2, Issue 3 (May-June 1983) to Vol 3, Issue 3 (May-June 1984).
+Adapted for the freeware Zilog Macro Assembler 2.10 to produce the original ROM code (checksum A934H). PA
+http://www.nascomhomepage.com/
+
+---
+
+The rework to support MS Basic MEEK, MOKE, HLOAD, RESET, and the 8085 and Z80 instruction tuning are copyright (C) 2021-23 Phillip Stevens.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
