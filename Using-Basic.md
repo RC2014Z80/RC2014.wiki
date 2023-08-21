@@ -59,7 +59,7 @@ Address entry can also be converted from HEX to signed integer using the `&` HEX
 
 5. Start your program by typing `PRINT USR(0)`, or `? USR(0)`, or other variant if you have an input parameter to pass to your program.
 
-The `HLOAD` program can be exited without uploading a valid file by typing `:` followed by `CR CR CR CR CR CR` or any other characters.
+The `HLOAD` command can be exited without uploading a valid HEX file by typing `:` followed by `CR CR CR CR CR CR` or any other characters.
 
 The top of BASIC memory can be readjusted by using the `RESET` statement, when required. `RESET` is functionally equivalent to a restart.
 
