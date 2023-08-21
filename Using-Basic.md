@@ -4,7 +4,7 @@ The standard MS Basic ROM works with the __Mini__, __Mini II__, __Micro__, and _
 
 Alternate versions of the MS Basic ROM v4.7 supporting the RC2014 64kB RAM Module, and the Am9511A APU Module can be found [here](https://github.com/feilipu/NASCOM_BASIC_4.7).
 
-The RC2014 ACIA 6850B serial interface is configured to use __115200 baud with 8n2__. The interface supports interrupt driven serial I/O, and the receive interface has a 255 byte software buffer, together with optimised buffer management supporting the 68C50 ACIA receive double buffer. Receive hardware `RTS` flow control is provided. The ACIA transmit interface is also buffered, with direct cut-through when the 63 byte software transmit buffer is empty, to ensure that the CPU is not held in wait state during serial transmission.
+The RC2014 ACIA 6850B serial interface is configured to use __115200 baud with 8n2__. The interface supports interrupt driven serial I/O, and the receive interface has a 255 byte software buffer, together with optimised buffer management supporting the 6850B ACIA receive double buffer. Receive hardware `RTS` flow control is provided. The ACIA transmit interface is also buffered, with direct cut-through when the 63 byte software transmit buffer is empty, to ensure that the CPU is not held in wait state during serial transmission.
 
 Also, this MS BASIC ROM provides both an Intel HEX uploading function and an `RST`, `INT0`, and `NMI` RAM Jump Table, starting at `0x8000`. The Intel HEX upload function allows you to upload Assembly or compiled C programs, and then run them as described below. The RAM Jump Table allows reconfiguration of important jump instruction destinations, that would otherwise be fixed by their location in ROM.
 
