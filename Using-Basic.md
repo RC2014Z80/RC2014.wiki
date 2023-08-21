@@ -49,7 +49,7 @@ Address entry can also be converted from HEX to signed integer using the `&` HEX
 
 ## Using `HLOAD` for uploading compiled and assembled programs.
 
-1. Select the preferred origin `.ORG` for your arbitrary program, and assemble a HEX file using your preferred assembler, or compile a C program using z88dk. One option is to use the [Zen assembler](https://github.com/feilipu/NASCOM_BASIC_4.7/tree/master/rc2014_Zen) for BASIC. For the RC2014 32kB suitable code origins commence from `0x8400`, and the default origin for z88dk RC2014 is `0x9000` (which allows some remaining space for BASIC small programs).
+1. Select the preferred origin `.ORG` for your arbitrary program, and assemble a HEX file using your preferred assembler, or compile a C program using z88dk. One option is to use the [Zen assembler](https://github.com/feilipu/NASCOM_BASIC_4.7/tree/master/rc2014_Zen) for BASIC. For the RC2014 32kB suitable code origins commence from `0x8400`, and the default origin for z88dk RC2014 is `0x9000` (which allows some remaining space for a small BASIC program).
 
 2. At the BASIC interpreter type `HLOAD`, then the command will initiate and look for your program's Intel HEX formatted information on the serial interface.
 
