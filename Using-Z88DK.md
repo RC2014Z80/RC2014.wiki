@@ -1,4 +1,4 @@
-[__Z88DK__](https://github.com/z88dk/z88dk) is a complete development toolkit for the 8080, 8085, gbz80, z80, z180, z80n and Rabbit processors.
+[__Z88DK__](https://github.com/z88dk/z88dk) is a complete development toolkit for the 8080, 8085, gbz80, z80, z180 (ez80), z80n and Rabbit processors.
 
 The [Z88DK wiki](https://github.com/z88dk/z88dk/wiki) is the source for information relating to how to install and use the Z88DK generally. This wiki entry is specific to the RC2014.
 
@@ -277,7 +277,7 @@ For the RC2014, the z88dk new library offers two main floating point libraries. 
 
 The computational accuracy provided by `math48` with a 40-bit mantissa is unused by `z88dk-zsdcc` which only supports IEEE-754 single precision floating point with a 24-bit mantissa. The additional accuracy of `math48` is only useful with `z88dk-sccz80` which supports many 4 byte and 6 byte floating point formats.
 
-The [`math32`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md) library is written to take advantage of z180 and z80n ([SpectrumNext](https://www.specnext.com/)) hardware multiply instructions and provides optimised software multiply options for the z80 (linked using `--math32`). It works well with the `z88dk-zsdcc` compiler which supports only IEEE-754 32-bit floating point format. `math32` is mostly IEEE-754 32-bit floating point compliant, but doesn't handle some exceptions according to the standard.
+The [`math32`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md) library is written to take advantage of z180 (ez80) and z80n ([SpectrumNext](https://www.specnext.com/)) hardware multiply instructions and provides optimised software multiply options for the z80 (linked using `--math32`). It works well with the `z88dk-zsdcc` compiler which supports only IEEE-754 32-bit floating point format. `math32` is mostly IEEE-754 32-bit floating point compliant, but doesn't handle some exceptions according to the standard.
 
 The z88dk classic library provides some [performance benchmarking](https://github.com/z88dk/z88dk/wiki/Classic--Maths-Libraries) of the many floating point math libraries available for z80, including 40-bit BBC BASIC, and 32-bit and 64-bit MS BASIC found in the ROM of classic machines.
 
