@@ -37,6 +37,10 @@ Ok
 
 ```
 
+## Uploading BASIC Programs
+
+Programs can be easily uploaded to BASIC using either the terminal emulator raw file upload capability, or using Linux `cat < input_file.bas > /dev/ttyUSB0` for example. Provided that your terminal emulator and USB-Serial (FTDI) device support hardware flow control there is no need to use inter-character or inter-line delays. This is also true for Linux `cat`. If the upload (transcription) doesn't complete properly because flow control is not working effectively, just clear the partial upload using `NEW` and repeat with a small inter-line delay configured.
+
 # Assembly (or compiled C) Program Usage
 
 Please refer to [Appendix D of the NASCOM 2 MS Basic Manual](https://github.com/feilipu/NASCOM_BASIC_4.7/blob/master/NASCOM_Basic_Manual.pdf) for information on loading and running Assembly Language programs.
