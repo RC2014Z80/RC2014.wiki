@@ -1,20 +1,22 @@
 # RC2014 MS BASIC v4.7, (C) 1978 Microsoft
 
-The standard MS Basic ROM works with the __Mini__, __Mini II__, __Micro__, and __Classic__ versions of the RC2014, with 32kB of RAM.
+This standard MS Basic ROM works with the __Mini__, __Mini II__, __Micro__, and __Classic__ versions of the RC2014, with 32kB of RAM.
 
 Alternate versions of the MS Basic ROM v4.7 supporting the RC2014 64kB RAM Module, and the Am9511A APU Module can be found [here](https://github.com/feilipu/NASCOM_BASIC_4.7).
 
-The RC2014 ACIA 6850B serial interface is configured to use __115200 baud with 8n2__. The interface supports interrupt driven serial I/O, and the receive interface has a 255 byte software buffer, together with optimised buffer management supporting the 6850B ACIA receive double buffer. Receive hardware `RTS` flow control is provided. The ACIA transmit interface is also buffered, with direct cut-through when the 63 byte software transmit buffer is empty, to ensure that the CPU is not held in wait state during serial transmission.
+The NASCOM MS Basic User Manual is [available here](https://github.com/feilipu/NASCOM_BASIC_4.7/blob/master/NASCOM_Basic_Manual.pdf) and elsewhere. The NASCOM screen specific instructions have been removed or replaced by VT100 equivalents.
 
-Also, this MS BASIC ROM provides both an Intel HEX uploading function and an `RST`, `INT0`, and `NMI` RAM Jump Table, starting at `0x8000`. The Intel HEX upload function allows you to upload Assembly or compiled C programs, and then run them as described below. The RAM Jump Table allows reconfiguration of important jump instruction destinations, that would otherwise be fixed by their location in ROM.
+This MS Basic ROM provides both an Intel HEX uploading function `HLOAD`, and an `RST`, `INT0`, and `NMI` RAM Jump Table starting at `0x8000`. The Intel HEX upload function allows you to upload Assembly or compiled C programs, and then run them as described below. The RAM Jump Table allows reconfiguration of important jump instruction destinations, that would otherwise be fixed by their location in ROM.
 
 The goal of the Intel HEX uploading function addition to standard MS Basic is to load an arbitrary program in Intel HEX format into an arbitrary location in the z80 address space, and allow you to start and use your program from MS Basic. Your program can be created in assembler, or in C, provided the code is available in Intel HEX format.
 
-Additional BASIC statements `MEEK I,J` and `MOKE I` have been added, which allow convenient editing of small assembly programs from the BASIC command line.
+Additional BASIC statements `MEEK I,J` and `MOKE I` have been added, which allow convenient editing of small assembly programs from the BASIC command line. The `WIDTH I,J` statement has been extended to support setting the comma column screen width.
 
 ## Start up debugging
 
-On initial power up, or on `RESET`, there is a `BEL` (`0x07`) character output from the serial port. If you have a terminal supporting `BEL` you will hear it. Otherwise check that `0x07` is being transmitted by looking at the characters received. If you do not hear or see `BEL` then it is likely that your terminal is not properly configured, or that the Z80 Module, ACIA Serial Module, or ROM Module has a fault.
+The RC2014 serial interface is configured to use __115200 baud with 8n2__. Inter-character delays are not required, provided the terminal emulator supports hardware flow control.
+
+On initial power up, or on `RESET`, there is a `BEL` (`0x07`) character output from the serial port. If you have a terminal supporting `BEL` you will hear it. Otherwise check that `0x07` is being transmitted by looking at the characters received. If you do not hear or see `BEL` then it is likely that your terminal emulator is not properly configured, or that the RC2014 Mini, or RC2014 Classic Z80 Module, ACIA Serial Module, or ROM Module has a fault.
 
 Immediately following a RAM Module sanity check will ensure that the serial port can be fully initialised, and then BASIC loaded. If the RAM Module sanity check fails a character will be continually output, which can be used to infer what is causing the problem. Seeing either `0xFF` or `0x00` would infer that there is no RAM in the required location. Other values infer that there is a problem with the address lines or data lines.
 
@@ -37,7 +39,7 @@ Ok
 
 # Assembly (or compiled C) Program Usage
 
-Please refer to [Appendix D of the NASCOM 2 Basic Manual](https://github.com/feilipu/NASCOM_BASIC_4.7/blob/master/NASCOM_Basic_Manual.pdf) for information on loading and running Assembly Language programs.
+Please refer to [Appendix D of the NASCOM 2 MS Basic Manual](https://github.com/feilipu/NASCOM_BASIC_4.7/blob/master/NASCOM_Basic_Manual.pdf) for information on loading and running Assembly Language programs.
 
 The `MEEK I,J` and `MOKE I` statements can be used to hand edit assembly programs, where `I` is the address of interest as a signed integer, and `J` is the number of 16 byte blocks to display. `MOKE` byte entry can be skipped with carriage return, and the function is exited with `CTRL C`. For manually entered assembly programs the user program address needs to be manually entered into the `USRLOC` address `0x8204` using `DOKE`.
 
@@ -53,9 +55,9 @@ Address entry can also be converted from HEX to signed integer using the `&` HEX
 
 2. At the BASIC interpreter type `HLOAD`, then the command will initiate and look for your program's Intel HEX formatted information on the serial interface.
 
-3. Using a serial terminal, upload the HEX file for your arbitrary program that you prepared in Step 1, using the Linux `cat` utility or similar. If desired the python `slowprint.py` program can also be used for this purpose. `python slowprint.py > /dev/ttyUSB0 < myprogram.hex` or `cat > /dev/ttyUSB0 < myprogram.hex`. The RC2014 serial interface can absorb full rate uploads, so using `slowprint.py` is now an unnecessary precaution.
+3. Using a serial terminal, upload the HEX file for your arbitrary program that you prepared in Step 1, using the Linux `cat` utility or similar. If desired the python `slowprint.py` program can also be used for this purpose. `python slowprint.py > /dev/ttyUSB0 < myprogram.hex` or `cat > /dev/ttyUSB0 < myprogram.hex`. The RC2014 serial interface can absorb full rate uploads, and supports hardware flow control, so using `slowprint.py` is an unnecessary precaution.
 
-4. Once the final line of the HEX code is read into memory, `HLOAD` will return to NASCOM Basic with `ok`. The `HLOAD` statement automatically configures the BASIC `USRLOC` to be the first address contained in the Intel HEX file.
+4. Once the final line of the HEX code is read into memory, `HLOAD` will return to MS Basic with `ok`. The `HLOAD` statement automatically configures the BASIC `USRLOC` to be the first address contained in the Intel HEX file.
 
 5. Start your program by typing `PRINT USR(0)`, or `? USR(0)`, or other variant if you have an input parameter to pass to your program.
 
@@ -65,7 +67,7 @@ The top of BASIC memory can be readjusted by using the `RESET` statement, when r
 
 ## USR Jump Address & Parameter Access
 
-For the RC2014 with 32k Nascom Basic the `USRLOC` loaded user program address is located at `0x8204`.
+For the RC2014 with 32k MS Basic the `USRLOC` loaded user program address is located at `0x8204`.
 
 Your assembly program can receive a 16 bit parameter passed in from the function by calling `DEINT` at `0x0AE1`. The parameter is stored in register pair `DE`.
 
@@ -110,10 +112,14 @@ Issuing the `RESET` keyword will clear the RC2014 RAM, and provide an option to 
 
 The standard MS Basic `WIDTH` statement has been extended to support setting the comma column screen width using `WIDTH I,J` where `I` is the screen width, and `J` is the comma column screen width.
 
+## Serial Interface
+
+The RC2014 ACIA 6850B serial interface is configured to use __115200 baud with 8n2__. The interface supports interrupt driven serial I/O, and the receive interface has a 255 byte software buffer, together with optimised buffer management supporting the 6850B ACIA receive double buffer. Receive hardware `RTS` flow control is provided. The ACIA transmit interface is also buffered, with direct cut-through when the 63 byte software transmit buffer is empty, to ensure that the CPU is not held in wait state during serial transmission.
+
 # Credits
 
 Derived from the work of @fbergama and @foxweb at RC2014.
-https://github.com/RC2014Z80/RC2014/blob/master/ROMs/hexload/hexload.asm
+https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload
 
 Derived from the work of Grant Searle.
 The HEX number handling updates to the original BASIC within this file are copyright (C) Grant Searle
@@ -128,5 +134,5 @@ http://www.nascomhomepage.com/
 
 ---
 
-The rework to support MS Basic MEEK, MOKE, HLOAD, RESET, and the 8085 and Z80 instruction tuning are copyright (C) 2021-23 Phillip Stevens.
+The rework to support MS Basic MEEK, MOKE, HLOAD, RESET, WIDTH, and the 8085 and Z80 instruction tuning are copyright (C) 2021-23 Phillip Stevens.
 This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
