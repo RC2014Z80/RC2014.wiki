@@ -364,7 +364,11 @@ The Z88DK default configuration table is located [here](https://github.com/z88dk
 
 The `zcc +rc2014 -subtype=basic` subtype is designed for the RC2014 Classic, Mini, or Micro platforms and the BASIC ROM is installed. The BASIC subtype is intended to be loaded to RAM.
 
-By default programs are loaded at `0x9000` to allow space between `0x8000` where RAM originates and the data origin for BASIC and to initially load a [hexload](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload) program to support uploading Intel Hex code. To provide the maximum space for `CODE`, `DATA`, `BSS`, and heap space, `CODE` is loaded at `0x9000`, `DATA`, `BSS`, and heap follow contiguously using RAM through to `0xFFFF`. The stack is configured to start at `0xFFFF` and grow downwards.
+By default programs are loaded at `0x9000` to allow space between `0x8000` where RAM originates and the data origin for BASIC and to initially load a (now unnecessary) [hexload](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload) program to support uploading Intel Hex code.
+
+The functionality of uploading Intel Hex has been integrated into several BASIC implementations so a space reservation for the BASIC hexload program is no longer necessary. Therefore it is possible to load Intel Hex at `0x8400`, beyond the end of the BASIC system, and the integrated `hload` function will configure the BASIC Memory Top to suit.
+
+To provide the maximum space for `CODE`, `DATA`, `BSS`, and heap space, `CODE` is loaded at `0x9000`, `DATA`, `BSS`, and heap follow contiguously using RAM through to `0xFFFF`. The stack is configured to start at `0xFFFF` and grow downwards.
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L169).
 
@@ -384,7 +388,7 @@ This will create an IHEX file with the origin at `0x9000`, which can be loaded i
 
 The memory model for this implementation has the C data and bss sections will follow immediately after the C code loaded at `0x9000`, and the C stack will be located at `0xFFFF` and grow down.
 
-To ensure there is no conflict with BASIC, the initial `Memory top?` question should be answered with `35071` (`0x88FF`) or lower.
+To ensure there is no conflict with BASIC hexload program, the initial `Memory top?` question should be answered with `35071` (`0x88FF`) or lower.
 
 Further information on preparing C programs can be found on the [hexload page](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload#how-to-prepare-c-programs).
 
