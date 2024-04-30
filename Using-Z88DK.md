@@ -358,7 +358,7 @@ The `zcc +rc2014 -subtype=sio` subtype is designed for the RC2014 Classic, Mini,
 
 The __SIO subtype is intended for programs to be burnt to ROM__, and provides the full configuration and drivers required to run on bare metal. Use the map file to ensure that your code does not extend beyond the end of available ROM. A warning has been added when your `CODE` section passes beyond `0x8000` or 32kBytes.
 
-The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L68).
+The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#120).
 
 ### BASIC Subtype
 
@@ -366,9 +366,13 @@ The `zcc +rc2014 -subtype=basic` subtype is designed for the RC2014 Classic, Min
 
 By default programs are loaded at `0x9000` to allow space between `0x8000` where RAM originates and the data origin for BASIC and to initially load a (now unnecessary) [hexload](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload) program to support uploading Intel Hex code.
 
-The functionality of uploading Intel Hex has been integrated into several BASIC implementations so a space reservation for the BASIC hexload program is no longer necessary. Therefore it is possible to load Intel Hex at `0x8400`, beyond the end of the BASIC system, and the integrated `hload` function will configure the BASIC Memory Top to suit.
+The functionality of uploading Intel Hex has been integrated into several BASIC implementations so a space reservation for the BASIC hexload program is no longer necessary. Therefore it is possible to load Intel Hex at `0x8400`, beyond the end of the BASIC system, and the integrated `hload` function will configure the BASIC Memory Top to suit. To make this change to the default configuration for the BASIC subtype the following lines can be added to your C programs.
 
-To provide the maximum space for `CODE`, `DATA`, `BSS`, and heap space, `CODE` is loaded from `0x9000`, `DATA`, `BSS`, and heap follow contiguously using RAM through to `0xFFFF`. The stack is configured to start at `0xFFFF` and grow downwards.
+```C
+#pragma output CRT_ORG_CODE = 0x8400
+```
+
+To provide the maximum space for `CODE`, `DATA`, `BSS`, and heap space, `CODE` is loaded by default from `0x9000`, `DATA`, `BSS`, and heap follow contiguously using RAM through to `0xFFFF`. The stack is configured to start at `0xFFFF` and grow downwards.
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L221).
 
@@ -486,7 +490,7 @@ When RomWBW boots enter `M` to initialise the dbgmon. Within dbgmon use `L` to l
 
 As is traditional, programs are loaded at `0x0100` and rely on HBIOS calls for all access to hardware. The HBIOS API is defined in the [RomWBW Architecture](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Architecture.pdf) Document.
 
-The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L166). A warning has been added when your DATA section passes beyond `0x8000` and would collide with the BSS section. This is because BSS section is configured to start at `0x8000`, so that HBIOS buffering restrictions are respected. The BSS section can then be moved using a `#pragma` to remove the overlap (see below).
+The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L169). A warning has been added when your DATA section passes beyond `0x8000` and would collide with the BSS section. This is because BSS section is configured to start at `0x8000`, so that HBIOS buffering restrictions are respected. The BSS section can then be moved using a `#pragma` to remove the overlap (see below).
 
 To use this subtype for RC2014, this is the relevant command line for the program `Test.c`.
 
