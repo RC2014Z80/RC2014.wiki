@@ -328,9 +328,9 @@ Whilst the default configurations of each subtype are provided [here](https://gi
 
 The ACIA and SIO subtypes are useful to build ROM-able code, that includes configuration and driver code for either the ACIA or SIO/2 serial hardware. There is no dependency on a monitor or other code pre-existing on your RC2014. Both require the RC2014 Classic, Mini, Micro, as a minimum starting point, but can be configured to support all the RAM or ROM available on a RC2014 Plus or Pro as required.
 
-The BASIC subtype is useful if you have a RC2014 Classic, Mini, or Micro with a BASIC ROM. As this is the minimum starting point for the RC2014 world, it is expected that quite a few people will be able to use this option, together with the [hexload](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload) program, to get started in writing their own C or assembly programs.
+The BASIC subtype is useful if you have a RC2014 Classic, Mini, or Micro with a BASIC ROM. As this is the minimum starting point for the RC2014 world, it is expected that quite a few people will be able to use this option, together with the (now obsolete) [hexload](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload) program, to get started in writing their own C or assembly programs. Recent RC2014 BASIC ROMs now incorporate an integrated `hload` function which uploads Index Hex code and adjusts the BASIC `Memory top` correctly.
 
-The BASIC subtype is also for the Small Computer Monitor [`SCM`](https://github.com/RC2014Z80/RC2014/wiki/Using-SCM). As the SCM uses RAM slightly differently than BASIC, programs need to provide `#pragma` to define the correct origins. More below. 
+The BASIC subtype is also for the Small Computer Monitor [`SCM`](https://github.com/RC2014Z80/RC2014/wiki/Using-SCM). As the SCM uses RAM slightly differently than BASIC, programs need to provide `#pragma` to define the correct origins. More on this below. 
 
 The CPM subtype is a useful adjunct to the [Z88DK classic CPM target](https://github.com/z88dk/z88dk/wiki/Platform---CPM). It can be used to get direct access to hardware, drivers, and libraries available for the RC2014, that don't exist in the classic target. For example, the IDE drivers and FAT32 support available to the RC2014 new library are not found in the classic library CPM target.
 
@@ -368,7 +368,7 @@ By default programs are loaded at `0x9000` to allow space between `0x8000` where
 
 The functionality of uploading Intel Hex has been integrated into several BASIC implementations so a space reservation for the BASIC hexload program is no longer necessary. Therefore it is possible to load Intel Hex at `0x8400`, beyond the end of the BASIC system, and the integrated `hload` function will configure the BASIC Memory Top to suit.
 
-To provide the maximum space for `CODE`, `DATA`, `BSS`, and heap space, `CODE` is loaded at `0x9000`, `DATA`, `BSS`, and heap follow contiguously using RAM through to `0xFFFF`. The stack is configured to start at `0xFFFF` and grow downwards.
+To provide the maximum space for `CODE`, `DATA`, `BSS`, and heap space, `CODE` is loaded from `0x9000`, `DATA`, `BSS`, and heap follow contiguously using RAM through to `0xFFFF`. The stack is configured to start at `0xFFFF` and grow downwards.
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L169).
 
