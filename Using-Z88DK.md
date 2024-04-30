@@ -370,7 +370,7 @@ The functionality of uploading Intel Hex has been integrated into several BASIC 
 
 To provide the maximum space for `CODE`, `DATA`, `BSS`, and heap space, `CODE` is loaded from `0x9000`, `DATA`, `BSS`, and heap follow contiguously using RAM through to `0xFFFF`. The stack is configured to start at `0xFFFF` and grow downwards.
 
-The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L169).
+The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/rc2014/crt_config.inc#L221).
 
 For example for [`sudoku.c`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/EXAMPLES/sudoku.c) :
 
