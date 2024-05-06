@@ -14,7 +14,7 @@ The [Z88DK Installation page](https://github.com/z88dk/z88dk/wiki/installation) 
 
 Development pace within Z88DK is fairly rapid, and as such it is best to use a [git clone of the z88DK repository](https://github.com/z88dk/z88dk) and build your own installation where possible.
 
-Where you prefer (for MacOS or Windows platforms), the [latest nightly build](http://nightly.z88dk.org/) should be installed. The nightly build contains a ready made `z88dk-zsdcc`, so there is no need to separately build it following below instructions.
+Where you prefer (for **MacOS** or **Windows** platforms), the [latest nightly build](http://nightly.z88dk.org/) should be installed. The nightly build contains a ready made `z88dk-zsdcc`, so there is no need to separately build it following below instructions.
 
 To clone the current Z88DK Github package:
 
@@ -141,7 +141,7 @@ zcc +rc2014 -subtype=basic -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --fve
 ```
 
 - `zcc` is the preprocessor, and is always used. Calls to the individual compilers, assembler, linker, and packager are not typical.
-- `+rc2014` is the target. Unless you're preferring the CP/M `+cpm` or HBIOS `+hbios` targets, you should always use this `+rc2014` target.
+- `+rc2014` is the target. Unless you're preferring the CP/M `+cpm` or RomWBW HBIOS `+hbios` targets, you should always use this `+rc2014` target.
 - `-subtype=basic` is the subtype, as described below. If it is missing, a default subtype will be selected.
 - `-clib=sdcc_iy` is the compiler and library choice (`sdcc_iy` is the default and can be ommited). If you prefer to use `z88dk-sccz80` compiler then use `-clib=new`.
 - `-SO3` is the optimisation. Unless you're debugging the compiler, always use this maximum optimisation setting.
