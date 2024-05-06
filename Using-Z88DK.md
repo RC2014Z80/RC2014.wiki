@@ -334,7 +334,7 @@ The BASIC subtype is also for the Small Computer Monitor [`SCM`](https://github.
 
 The CPM subtype is a useful adjunct to the [Z88DK classic CPM target](https://github.com/z88dk/z88dk/wiki/Platform---CPM). It can be used to get direct access to hardware, drivers, and libraries available for the RC2014, that don't exist in the classic target. For example, the IDE drivers and FAT32 support available to the RC2014 new library are not found in the classic library CPM target.
 
-The HBIOS subtype is similarly an adjunct to the [Z88DK HBIOS target](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/target/hbios), and can be used to provide access to RC2014 specific hardware. However as HBIOS supports most hardware available to the RC2014 there is little to distinguish these two alternatives.
+The RomWBW HBIOS subtype is similarly an adjunct to the [Z88DK HBIOS target](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/target/hbios), and can be used to provide access to RC2014 specific hardware. However as HBIOS supports most hardware available to the RC2014 there is little to distinguish these two alternatives.
 
 Additionally, subtypes for the [8085 CPU Module](https://www.tindie.com/products/feilipu/8085-cpu-module-pcb/) have been developed. These are `basic85` for MS Basic for 8085, and for the ACIA Serial Module `acia85`.
 
