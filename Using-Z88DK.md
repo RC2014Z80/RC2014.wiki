@@ -14,7 +14,7 @@ The [Z88DK Installation page](https://github.com/z88dk/z88dk/wiki/installation) 
 
 Development pace within Z88DK is fairly rapid, and as such it is best to use a [git clone of the z88DK repository](https://github.com/z88dk/z88dk) and build your own installation where possible.
 
-Where you prefer (for **MacOS** or **Windows** platforms), the [latest nightly build](http://nightly.z88dk.org/) should be installed. The nightly build contains a ready made `z88dk-zsdcc`, so there is no need to separately build it following below instructions.
+Where you prefer (for **MacOS** or **Windows** platforms), the [latest nightly build](http://nightly.z88dk.org/) should be installed using the normal **MacOS** or **Windows** binary installation instructions. The nightly build contains a ready made `z88dk-zsdcc` for these platforms, so there is no need to build it following below instructions.
 
 To clone the current Z88DK Github package:
 
