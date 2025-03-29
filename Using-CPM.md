@@ -37,9 +37,9 @@ A>
 Several alternate implementations of CP/M 2.2 are available for the RC2014. As is typical for CP/M, they differ only in their BIOS coding which is dependent on their hardware requirements.
 
 These include:
-* Grant Searle's implementation, as described above, uses the [RC2014 Pro](https://www.tindie.com/products/Semachthemonkey/rc2014-pro-homebrew-z80-computer-kit/) as a basis.
-* [RomWBW](https://github.com/wwarthen/RomWBW) implementation, additionally requires the [512k ROM 512k RAM module](https://www.tindie.com/products/semachthemonkey/512k-rom-512k-ram-romwbw-module-for-rc2014/), provides substantial hardware flexibility, [HBIOS API](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Architecture.pdf), and loads and runs from ROM.
-* [CP/M-IDE](https://github.com/RC2014Z80/RC2014/tree/master/ROMs/CPM-IDE) implementation, uses [RC2014 Plus](https://www.tindie.com/products/Semachthemonkey/rc2014-plus-homebrew-z80-computer-kit/) as a basis, requires the [IDE module](https://www.tindie.com/products/Semachthemonkey/8255-based-ide-disk-drive-interface-for-rc2014/), provides fast FAT32 formatted disk access and serial interfaces, and loads and runs from ROM.
+* Grant Searle's implementation, as described above, uses the [RC2014 Pro](https://z80kits.com/shop/rc2014-pro/) as a basis.
+* [RomWBW](https://github.com/wwarthen/RomWBW) implementation, uses the [RC2014 Zed](https://z80kits.com/shop/rc2014-zed/) as a basis,  requiring the [512k ROM 512k RAM module](https://z80kits.com/shop/512k-rom-512k-ram-module/), it provides substantial hardware flexibility, [HBIOS API](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Architecture.pdf), and loads and runs from ROM.
+* [CP/M-IDE](https://github.com/RC2014Z80/RC2014/tree/master/ROMs/CPM-IDE) implementation, uses [RC2014 Pro](https://z80kits.com/shop/rc2014-pro/) as a basis, and can optionally use the [IDE module](https://www.tindie.com/products/Semachthemonkey/8255-based-ide-disk-drive-interface-for-rc2014/), provides fast FAT32 formatted disk access and serial interfaces, and loads and runs from ROM.
 
 ## Z-System
 
