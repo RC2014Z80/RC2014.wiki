@@ -39,7 +39,7 @@ Ok
 
 ## Uploading BASIC Programs
 
-Programs can be easily uploaded to BASIC using either the terminal emulator raw file upload capability, or using Linux `cat < input_file.bas > /dev/ttyUSB0` for example. Provided that your terminal emulator and USB-Serial (FTDI) device support hardware flow control there is no need to use inter-character or inter-line delays. This is also true for Linux `cat`. If the program upload (transcription) doesn't complete properly because flow control is not working effectively, just clear the partial upload using `NEW` and repeat the upload with the terminal configured with a small inter-line delay.
+Programs can be easily uploaded to BASIC using either the terminal emulator raw file upload capability, or using Linux `cat < input_file.bas > /dev/ttyUSB0` for example. Provided that your terminal emulator and USB-Serial (FTDI) device support hardware flow control there is no need to use inter-character or inter-line delays. This is also true for Linux `cat`. If the program upload (transcription) doesn't complete properly because your flow control is not working, just clear the partial upload using `NEW` and repeat the upload with the terminal configured with a small inter-line delay.
 
 # Assembly (or compiled C) Program Usage
 
