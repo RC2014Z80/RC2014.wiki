@@ -63,10 +63,10 @@ To install the `sdcc` compiled specifically for the Z88DK, also called `z88dk-zs
 Check out the current development version of `sdcc`. If you already have the `sdcc/sdcc-code` tree available from a previous checkout you can instead perform an update.
 
 ```
-svn checkout svn://svn.code.sf.net/p/sdcc/code/trunk@14648 sdcc-code
+svn checkout svn://svn.code.sf.net/p/sdcc/code/trunk@15248 sdcc-code
 # or if you're doing this to refresh your sdcc installation...
 cd sdcc-code
-svn update -r 14648
+svn update -r 15248
 ```
 
 You will have to apply the patch found in [`src/zsdcc`](https://github.com/z88dk/z88dk/tree/master/src/zsdcc) and build sdcc from source. Copy [`sdcc-z88dk.patch`](https://github.com/z88dk/z88dk/blob/master/src/zsdcc/sdcc-z88dk.patch) into the `sdcc-code` directory.
