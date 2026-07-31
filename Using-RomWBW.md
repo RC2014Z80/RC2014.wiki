@@ -6,6 +6,15 @@ The RomWBW ROM loads and runs the built-in operating systems directly from the R
 
 Pre-built [ROM images](https://github.com/wwarthen/RomWBW/tree/master/Binary) are included for all platforms. Detailed system customization is achieved by making simple modifications to a configuration file and running a build script to generate a custom ROM image. All source and build tools are included in the distribution. As distributed, the build scripts run under any modern 32 or 64 bit version of Microsoft Windows.
 
-For full details, see RomWBW [Documentation](https://github.com/wwarthen/RomWBW/tree/master/Doc) and [Releases](https://github.com/wwarthen/RomWBW/releases).
+For full details, see RomWBW [Documentation](https://github.com/wwarthen/RomWBW/tree/master/Doc) ([System Guide](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20System%20Guide.pdf), [Hardware](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Hardware.pdf), [Introduction](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Introduction.pdf)) and [Releases](https://github.com/wwarthen/RomWBW/releases).
 
-RomWBW is supported by [Z88DK](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK) using either the RC2014 [CP/M subtype](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#cpm), or directly using the [HBIOS subtype](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#hbios). The HBIOS subtype is faster than CP/M (because CP/M BDOS actually calls the HBOIS API), so for best performance use the HBIOS subtype. The HBIOS subtype also has access to FAT32 Formatted disks, so files can be shared easily with modern PCs.
+## Z88DK and RomWBW
+
+RomWBW is supported by [Z88DK](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK) in two different ways. Do **not** mix them up:
+
+| Goal | z88dk target | Notes |
+|------|--------------|--------|
+| CP/M application under RomWBW (BDOS files, `.COM`-style load) | **`zcc +rc2014 -subtype=cpm`** (newlib RC2014 CPM CRT) **or** classic **`zcc +cpm`** | See [Using-Z88DK § CPM subtype](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#cpm-subtype) and [z88dk Platform — CPM](https://github.com/z88dk/z88dk/wiki/Platform---CPM) |
+| Direct **HBIOS** API (no CP/M BDOS in the middle) | **`zcc +hbios`** — a **separate target**, not a `+rc2014` subtype | Faster console/device path for HBIOS; FatFs via `z88dk-lib +hbios …`. See [Using-Z88DK § HBIOS](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#hbios-target-romwbw) and [z88dk Platform — HBIOS](https://github.com/z88dk/z88dk/wiki/Platform---HBIOS) |
+
+There is **no** `-subtype=hbios` on `+rc2014`. Prefer **`+hbios`** when you want HBIOS and optional FAT32 (`f_*`) access that shares media more easily with a modern PC. Prefer **`+rc2014 -subtype=cpm`** or **`+cpm`** when you want a normal CP/M application ABI.

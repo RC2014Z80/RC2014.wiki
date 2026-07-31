@@ -19,7 +19,7 @@ Development in assembly language or C is completely integrated; projects can be 
 > [`libsrc/target/hbios`](https://github.com/z88dk/z88dk/tree/master/libsrc/target/hbios)
 > (formerly under `libsrc/_DEVELOPMENT/target/…` / `libsrc/newlib/target/…`).
 > Newlib **library products** install under `lib/clibs/{sccz80,sdcc_ix,sdcc_iy}/` (third-party packages under `lib/clibs/…/lib/<target>/`). Note: `sdcc_iy` compile mode often still links the **`sdcc_ix`** library product path on many targets — see `lib/config/rc2014.cfg`.
-> Examples and math docs under `libsrc/_DEVELOPMENT/EXAMPLES` and `libsrc/_DEVELOPMENT/math` are unchanged.
+> Classic console examples live under [`examples/console/`](https://github.com/z88dk/z88dk/tree/master/examples/console). Float packages live under [`libsrc/math/float/`](https://github.com/z88dk/z88dk/tree/master/libsrc/math/float) (math16, math32, math48, am9511, …). General install/recipes: [z88dk wiki Examples](https://github.com/z88dk/z88dk/wiki/Examples), [Load and run](https://github.com/z88dk/z88dk/wiki/Load-and-Run).
 
 ## Installation
 
@@ -108,7 +108,7 @@ patch -Rp0 < ../sdcc-z88dk.patch
 
 You can stop here and verify the install was successful below. Keeping the sdcc source tree in an unpatched state can allow you to update the zsdcc binary by repeating the steps above as sdcc itself is updated. Both z88dk and sdcc are active projects that see frequent updates.
 
-To verify that sdcc is usable from z88dk, try compiling [`sudoku.c`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/EXAMPLES/sudoku.c) for the rc2014 target using sdcc:
+To verify that sdcc is usable from z88dk, try compiling [`sudoku.c`](https://github.com/z88dk/z88dk/blob/master/examples/console/sudoku.c) for the rc2014 target using sdcc:
 
 ```
 zcc +rc2014 -subtype=sio -v -m -SO3 --max-allocs-per-node200000 --c-code-in-asm --list sudoku.c -o sudoku -create-app
@@ -345,21 +345,19 @@ asm_z80_outp:
 
 ### Floating Point
 
-For the RC2014, the z88dk new library offers two main floating point libraries. The [`math48`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math48/MATH48_MANUAL.txt) library is the default (linked using `-lm`), and has been proven correct over many years. It is usually faster than the default classic library floating point library, `genmath`.
+For the RC2014, the z88dk new library offers two **main** floating point libraries. The [`math48`](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math48/MATH48_MANUAL.txt) library is the default (linked using `-lm`), and has been proven correct over many years. It is usually faster than the default classic library floating point library, `genmath`.
 
 The computational accuracy provided by `math48` with a 40-bit mantissa is unused by `z88dk-zsdcc` which only supports IEEE-754 single precision floating point with a 24-bit mantissa. The additional accuracy of `math48` is only useful with `z88dk-sccz80` which supports many 4 byte and 6 byte floating point formats.
 
-The [`math32`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md) library is written to take advantage of z180 (ez80) and z80n ([SpectrumNext](https://www.specnext.com/)) hardware multiply instructions and provides optimised software multiply options for the z80 (linked using `--math32`). It works well with the `z88dk-zsdcc` compiler which supports only IEEE-754 32-bit floating point format. `math32` is mostly IEEE-754 32-bit floating point compliant, but doesn't handle some exceptions according to the standard.
+The [`math32`](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md) library is a **full** IEEE-754 single-precision main maths package (not an adjunct). It takes advantage of z180 (ez80) and z80n ([SpectrumNext](https://www.specnext.com/)) hardware multiply where available, and provides optimised software multiply for the z80 (linked with **`--math32`**). It matches the float layout used by `z88dk-zsdcc`. Compliance is full for normal use, with only **small exceptions** (non-normalised / subnormal edge cases and minor rounding). See also the [z88dk Math32](https://github.com/z88dk/z88dk/wiki/Math32) wiki page.
 
-On the **8085 hybrid** (`basic85`, `acia85`, `uart85`), prefer packages that have been gated on that CPU — for example **mbf32**, **math32** for 8085, and **am9511** — rather than assuming every Z80 newlib float option applies. The in-tree math suite under `test/suites/math` exercises several of these combinations with `z88dk-ticks`.
+On the **8085 hybrid** (`basic85`, `acia85`, `uart85`), prefer packages that have been gated on that CPU — for example **mbf32**, **math32** (`math32_8085`), and **am9511** — rather than assuming every Z80 newlib float option applies. The in-tree math suite under `test/suites/math` exercises several of these combinations with `z88dk-ticks`.
 
-The z88dk classic library provides some [performance benchmarking](https://github.com/z88dk/z88dk/wiki/Classic--Maths-Libraries) of the many floating point math libraries available for z80, including 40-bit BBC BASIC, and 32-bit and 64-bit MS BASIC found in the ROM of classic machines.
+The z88dk classic library provides [performance benchmarking](https://github.com/z88dk/z88dk/wiki/Classic--Maths-Libraries) of the many floating point math libraries available for z80, including 40-bit BBC BASIC, and 32-bit and 64-bit MS BASIC found in the ROM of classic machines.
 
-In addition to the two main floating point libraries, there is an adjunct IEEE-754 half precision floating point library [`math16`](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/math/float/math16) (link with `--math16`; 8085 product `math16_8085` via `-clib=8085` / hybrid subtypes). The `math16` library is approximately 4 times faster than `math32`, but results are limited in accuracy by the format.
+In addition, there is an **adjunct** IEEE-754 half-precision library [`math16`](https://github.com/z88dk/z88dk/tree/master/libsrc/math/float/math16) (link with **`--math16`**; 8085 product `math16_8085` via `-clib=8085` / hybrid subtypes). It is approximately 4 times faster than `math32`, but limited to about 3.5 significant decimal digits. **math16 is not a full main library**: for `printf` / format conversion you must also link a main package such as **math32** (`--math32 --math16`) or math48 (`-lm --math16`). See [z88dk Math16](https://github.com/z88dk/z88dk/wiki/Math16).
 
-The specialised nature of 16-bit floating point implies that `math16` is an adjunct or special purpose maths library. It can be used to accelerate the calculation of floating point, where the results are only needed to 3.5 significant decimal digits. Applications can include video games, or neural networks, for example. Either the `math48` (`-lm`) or the `math32` (`--math32`) libraries must be used in conjunction with `math16` (`--math16`) to provide stdio input and output (`printf()`) capabilities.
-
-With the additional [APU Module](https://www.tindie.com/products/feilipu/am9511a-apu-module-pcb/), it is possible to use the [`Am9511A Floating Point library`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/am9511/readme.md), (linked with `--am9511`), which is IEEE 32-bit compliant. The library masks the difference between the Am9511A floating point hardware and IEEE 32-bit floating point, and the API interfaces are identical to the `math32` library.
+With the additional [APU Module](https://www.tindie.com/products/feilipu/am9511a-apu-module-pcb/), it is possible to use the [`Am9511A Floating Point library`](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/am9511/readme.md), linked with **`--math-am9511`** (alias **`--am9511`** also works). The library masks differences between Am9511A hardware and IEEE 32-bit layout; the API matches math32-style usage.
 
 ## 3rd Party Libraries
 
@@ -459,13 +457,13 @@ To provide the maximum space for `CODE`, `DATA`, `BSS`, and heap space, `CODE` i
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/target/rc2014/crt_config.inc).
 
-For example for [`sudoku.c`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/EXAMPLES/sudoku.c):
+For example for [`sudoku.c`](https://github.com/z88dk/z88dk/blob/master/examples/console/sudoku.c):
 
 ```
 zcc +rc2014 -subtype=basic -SO3 --max-allocs-per-node200000 sudoku.c -o sudoku -create-app
 ```
 
-Or for [`umchess.c`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/EXAMPLES/umchess.c):
+Or for [`umchess.c`](https://github.com/z88dk/z88dk/blob/master/examples/console/umchess.c):
 
 ```
 zcc +rc2014 -subtype=basic -SO3 --max-allocs-per-node200000 --math32 umchess.c -o umchess --fsigned-char -create-app
@@ -479,7 +477,7 @@ To ensure there is no conflict with the BASIC hexload program, the initial `Memo
 
 Further information on preparing C programs can be found on the [hexload page](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload#how-to-prepare-c-programs).
 
-If using the [NASCOM BASIC Version here](https://github.com/RC2014Z80/RC2014/tree/master/ROMs/HexLoadr), the Z80 RST vectors are directed to a jump table starting at `0x8000`. This allows the user to redirect the RST instructions to a routine of choice.
+If using a [NASCOM BASIC / HexLoadr-style ROM](https://github.com/feilipu/NASCOM_BASIC_4.7) (or the RC2014 [hexload](https://github.com/RC2014Z80/RC2014/tree/master/BASIC-Programs/hexload) materials), the Z80 RST vectors are directed to a jump table starting at `0x8000`. This allows the user to redirect the RST instructions to a routine of choice. See also [Using Basic](Using-Basic).
 
 For example if the user wants to use `RST20` for their own program, then the following C can be used.
 
@@ -580,8 +578,7 @@ zcc +hbios -clib=sdcc_iy …
 
 (or `-clib=new` for sccz80). Config: `lib/config/hbios.cfg`. CRT default code origin is **`0x0100`** (`libsrc/target/hbios/crt_config.inc`). Subtypes: `default`, `none`.
 
-Intended load path under RomWBW: enter **dbgmon** (`M`), load Intel Hex with **`L`**, run with **`R100`** (origin `0x0100`). Hardware access goes through the [HBIOS API](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Architecture.pdf).
-
+Intended load path under RomWBW: enter **dbgmon** (`M`), load Intel Hex with **`L`**, run with **`R100`** (origin `0x0100`). Hardware access goes through the HBIOS API — see [RomWBW documentation](https://github.com/wwarthen/RomWBW/tree/master/Doc) ([System Guide](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20System%20Guide.pdf), [Hardware](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Hardware.pdf)).
 BSS / bank notes for FatFs buffers often require BSS above `0x8000` — check the map and use `#pragma output CRT_ORG_BSS = …` if sections collide (see example program below).
 
 Install third-party packages for **this** target, not `+rc2014`:
@@ -614,7 +611,7 @@ In-tree suite: `test/suites/target_io` (serial printf/scanf and file create/writ
 
 ## Application Examples
 
-Many example programs are located in the [`EXAMPLES`](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/EXAMPLES) directory of Z88DK, and further are located [here](https://github.com/z88dk/z88dk/tree/master/examples) and further external [examples here](https://github.com/z88dk/z88dk-ext). Target-oriented stdio notes may also appear under `libsrc/_DEVELOPMENT/EXAMPLES/z80/stdio_target/`.
+Many example programs are located under [`examples/`](https://github.com/z88dk/z88dk/tree/master/examples) (classic console samples in `examples/console/`). Additional newlib-oriented notes appear under [`libsrc/_DEVELOPMENT/EXAMPLES/`](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/EXAMPLES) (for example `z80/stdio_target/`). External examples: [z88dk-ext](https://github.com/z88dk/z88dk-ext). Smoke-tested recipes: [z88dk wiki Examples](https://github.com/z88dk/z88dk/wiki/Examples).
 
 This is one example which demonstrates a file copy. Use `+rc2014 -subtype=cpm` with the RC2014 FatFs package and IDE module, or **`+hbios`** with HBIOS diskio/FatFs packages for RomWBW disks.
 

@@ -1,6 +1,6 @@
 The [Small Computer Monitor](https://smallcomputercentral.wordpress.com/small-computer-monitor/) is a classic machine code monitor for Z80/Z180 based systems. It was written by Stephen Cousins.
 
-It supports [RC2014](https://smallcomputercentral.wordpress.com/rc2014/) systems, and is supported by the [Z88DK](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#scm).
+It supports [RC2014](https://smallcomputercentral.wordpress.com/rc2014/) systems, and is supported by [Z88DK](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#scm) (see **BASIC subtype → SCM** for origin/stack notes when loading z88dk programs under the monitor).
 
 Full documentation on the SCM is available from [here](https://smallcomputercentral.wordpress.com/small-computer-monitor/small-computer-monitor-v1-0/).
 

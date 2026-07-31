@@ -2,8 +2,7 @@ The RC2014 Pro runs CP/M as standard, or a CP/M Upgrade Kit can be added to the 
 
 The CP/M Monitor has been modified to allow it to be used with the Pageable ROM Module and CP/M itself has been modified for either the 68B50 ACIA (“1”) or SIO/2 UART (“6”).  Note that the CP/M Monitor runs from ROM as the RC2014 is booted up, and CP/M runs from the compact flash after it has been invoked from the Monitor.
 
-The original files can be found on [Grant Searles website](http://searle.hostei.com/grant/cpm/index.html#ROMFiles).
-
+The original files can be found on [Grant Searle’s website](https://searle.wales/) (formerly searle.hostei.com; CP/M section and ROM materials are linked from there).
 The RC2014 modifications can be [found on GitHub](https://github.com/RC2014Z80/RC2014/tree/master/CPM)
 
 When you boot up the RC2014 you are greeted by the following message;
@@ -38,8 +37,7 @@ Several alternate implementations of CP/M 2.2 are available for the RC2014. As i
 
 These include:
 * Grant Searle's implementation, as described above, uses the [RC2014 Pro](https://z80kits.com/shop/rc2014-pro/) as a basis.
-* [RomWBW](https://github.com/wwarthen/RomWBW) implementation, uses the [RC2014 Zed](https://z80kits.com/shop/rc2014-zed/) as a basis,  requiring the [512k ROM 512k RAM module](https://z80kits.com/shop/512k-rom-512k-ram-module/), it provides substantial hardware flexibility, [HBIOS API](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Architecture.pdf), and loads and runs from ROM.
-* [CP/M-IDE](https://github.com/RC2014Z80/RC2014/tree/master/ROMs/CPM-IDE) implementation, uses [RC2014 Pro](https://z80kits.com/shop/rc2014-pro/) as a basis, can optionally use the [IDE Hard Drive Module](https://z80kits.com/shop/rc2014-ide-hard-drive-module/) to attach a PATA drive, provides fast FAT32 formatted disk access and serial interfaces, and loads and runs from ROM.
+* [RomWBW](https://github.com/wwarthen/RomWBW) implementation, uses the [RC2014 Zed](https://z80kits.com/shop/rc2014-zed/) as a basis,  requiring the [512k ROM 512k RAM module](https://z80kits.com/shop/512k-rom-512k-ram-module/), it provides substantial hardware flexibility, [HBIOS / system documentation](https://github.com/wwarthen/RomWBW/tree/master/Doc) (see [RomWBW System Guide](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20System%20Guide.pdf) and [RomWBW Hardware](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Hardware.pdf)), and loads and runs from ROM.* [CP/M-IDE](https://github.com/RC2014Z80/RC2014/tree/master/ROMs/CPM-IDE) implementation, uses [RC2014 Pro](https://z80kits.com/shop/rc2014-pro/) as a basis, can optionally use the [IDE Hard Drive Module](https://z80kits.com/shop/rc2014-ide-hard-drive-module/) to attach a PATA drive, provides fast FAT32 formatted disk access and serial interfaces, and loads and runs from ROM.
 
 ## Z-System
 
@@ -49,7 +47,7 @@ There are two OS variants included in RomWBW and you may choose which one you pr
 startup.
 
 The traditional Digital Research (DRI) CP/M OS is the first choice. The Doc directory contains a manual for CP/M usage [CPM
-Manual.pdf](https://github.com/wwarthen/RomWBW/blob/master/Doc/CPM%20Manual.pdf). If you are new to the RetroBrew Computer systems, the recommendation is using the CP/M variant to start with simply because it has gone through more testing and you are less likely to encounter problems.
+Manual.pdf](https://github.com/wwarthen/RomWBW/blob/master/Doc/CPM/CPM%20Manual.pdf). If you are new to the RetroBrew Computer systems, the recommendation is using the CP/M variant to start with simply because it has gone through more testing and you are less likely to encounter problems.
 
 The other choice is to use the most popular non-DRI CP/M "clone" which is generally referred to as Z-System. It is intended to be functionally equivalent to CP/M and should run all CP/M 2.2 code. It is optimized for the Z80 CPU (as opposed to 8080 for CP/M) and has some potentially useful improvements. Please refer to [ZSDOS
-Manual.pdf](https://github.com/wwarthen/RomWBW/blob/master/Doc/ZSDOS%20Manual.pdf) and [ZCPR Manual.pdf](https://github.com/wwarthen/RomWBW/blob/master/Doc/ZCPR%20Manual.pdf) for more information on Z-System usage.
+Manual.pdf](https://github.com/wwarthen/RomWBW/blob/master/Doc/CPM/ZSDOS%20Manual.pdf) and [ZCPR Manual.pdf](https://github.com/wwarthen/RomWBW/blob/master/Doc/CPM/ZCPR%20Manual.pdf) for more information on Z-System usage.

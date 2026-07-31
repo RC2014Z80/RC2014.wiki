@@ -106,8 +106,7 @@ For convenience for assembly language programming using this MS Basic ROM, the s
 * INT: `RST 38` is used by the ACIA 68B50 Serial Device through the IM1 `INT` location.
 * NMI: `NMI` is unused and is available to the user.
 
-All `RST nn` targets can be rewritten in a `JP` table originating at `0x8000` in RAM. This allows the use of debugging tools and reorganising the efficient `RST` instructions as needed. Check the source to see the address of each `RST xx`. By default, if not defined, the unused `RST nn` targets return a `?UF Error` code. For more information on configuring and using the `RST nn` targets [refer to the example in the Wiki](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#basic-subtype).
-
+All `RST nn` targets can be rewritten in a `JP` table originating at `0x8000` in RAM. This allows the use of debugging tools and reorganising the efficient `RST` instructions as needed. Check the source to see the address of each `RST xx`. By default, if not defined, the unused `RST nn` targets return a `?UF Error` code. For more information on configuring and using the `RST nn` targets, refer to [Using-Z88DK — BASIC subtype](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK#basic-subtype) (and related 8085 **basic85** notes on the same page).
 ## Notes
 
 Note that your C or assembly program and the `USRLOC` address setting will remain in place through a RC2014 Warm Reset, provided you prevent BASIC from initialising the RAM locations you have used. Also, you can reload your assembly program to the same RAM location through multiple Warm Resets, without reprogramming the `USRLOC` jump.
