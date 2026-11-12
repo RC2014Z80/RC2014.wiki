@@ -15,11 +15,11 @@ An MS-DOS cross compiler (V4.11) is a separate repository: [HI-TECH-Z80-C-Cross-
 5. Copy `C309-21.COM` to `C.COM` on that drive.
 6. Set the SYS attribute on those files so other user areas can find them.
 
-The archive also contains `C309.COM`. That file is an earlier driver. Use `C309-21.COM`.
+The archive also contains `C309.COM`. That file is the original compiler. Use `C309-21.COM`, which is the current compiler.
 
-Put the tools on A:, user 0. The driver uses `0:A:` when `P1.COM` is not on the current drive. A normal build calls `CPP.COM`, `P1.COM`, `CGEN.COM`, `ZAS.COM`, `LINQ.COM`, and `$EXEC.COM`. It links `CRTCPM.OBJ` and `LIBC.LIB`. `-O` also runs `OPTIM.COM`. Keep the `.H` headers with the tools.
+Put the tools on A:, user 0. The compiler uses `0:A:` when `P1.COM` is not on the current drive. A normal build calls `CPP.COM`, `P1.COM`, `CGEN.COM`, `ZAS.COM`, `LINQ.COM`, and `$EXEC.COM`. It links `CRTCPM.OBJ` and `LIBC.LIB`. `-O` also runs `OPTIM.COM`. Keep the `.H` headers with the tools.
 
-`LINQ.COM` is the HI-TECH linker. The original name was `LINK.COM`. That name clashes with the Digital Research linker. The 1989 manual still says `LINK`. This driver calls `LINQ`.
+`LINQ.COM` is the HI-TECH linker. The original name was `LINK.COM`. That name clashes with the Digital Research linker. The 1989 manual still says `LINK`. This compiler calls `LINQ`.
 
 `LIBF.LIB` is the single-precision float library. `float` and `double` are the same width. `LIB9511.LIB` is the APU Module library.
 
@@ -27,7 +27,7 @@ A Z280 build is a separate archive: https://raw.githubusercontent.com/agn453/HI-
 
 ## Compile
 
-Log on to the drive that holds the source. The program loads at `0100h`. The driver writes `PROG.COM` when the source is `PROG.C`.
+Log on to the drive that holds the source. The program loads at `0100h`. The compiler writes `PROG.COM` when the source is `PROG.C`.
 
 ```
 A>C PROG.C
