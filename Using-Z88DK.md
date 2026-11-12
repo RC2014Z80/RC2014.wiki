@@ -76,8 +76,6 @@ A full system install is not fully supported. Keep the tree where you built it. 
 
 If Subversion is slow or blocked, set `BUILD_SDCC_HTTP=1` as well. The build then downloads `zsdcc_r16639_src.tar.gz` from the nightly site. The nightly macOS and Windows packages already contain `z88dk-zsdcc`.
 
-Do not build revision 15248. That pin belongs to SDCC 4.5.0. The current patch does not apply to it.
-
 To verify that sdcc is usable from z88dk, try compiling [`sudoku.c`](https://github.com/z88dk/z88dk/blob/master/examples/console/sudoku.c) for the rc2014 target using sdcc:
 
 ```
@@ -116,7 +114,7 @@ Or the [z88dk disassembler](https://github.com/z88dk/z88dk/wiki/Tool-z88dk-dis) 
 
 There are three C compilers available for RC2014 work.
 
-1. **`z88dk-sccz80`** — derived from small-C, with continuous development over many years. Most early small-C limitations have been removed: floating point is supported, ANSI C declarations are supported, 8/16/32-bit integers are supported, and so on. Select it with **`-clib=new`** (newlib) or, on classic targets such as `+cpm`, the classic clib default.
+1. **`z88dk-sccz80`** — derived from small-C, with continuous development over many years. Most early small-C limitations have been removed: floating point is supported, ANSI C declarations are supported, 8/16/32-bit integers are supported, and so on. Select it with **`-clib=new`** (newlib) or, on classic targets such as `+cpm`, the classic clib default which supports 8080, 8085, and gbz80 CPUs.
 
 2. **`z88dk-zsdcc`** — a patched [sdcc](https://sdcc.sourceforge.net/), an optimizing compiler that implements subsets of C89, C99 and C11. z88dk's patch improves output with Z80-family fixes, optimised intrinsic compiler functions, and a large peephole rule set. Select it with **`-clib=sdcc_ix`** or **`-clib=sdcc_iy`**. For `+rc2014`, **`sdcc_iy` is the default**: it is the same newlib/zsdcc path as `sdcc_ix`, but with **`--reserve-regs-iy`** so the library owns `iy` and the compiler keeps `ix` for its frame pointer (see [Libraries](#libraries)).
 
@@ -146,7 +144,7 @@ A command line for compiling a C file or `.lst` file containing a simple list of
 zcc +rc2014 -subtype=basic -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --fverbose-asm --max-allocs-per-node100000 --math32 -llib/hbios/time -llib/hbios/diskio_hbios -llib/hbios/ff @mytest.lst -o mytest -create-app
 ```
 
-- `zcc` is the frontend driver, and is always used. Calls to the individual compilers, assembler, linker, and packager are not typical.
+- `zcc` is the frontend tool, and is always used. Calls to the individual compilers, assembler, linker, and packager are not typical.
 - `+rc2014` is the target. Unless you prefer the classic CP/M `+cpm` or RomWBW HBIOS `+hbios` targets, you should use this `+rc2014` target for RC2014-specific hardware and drivers.
 - `-subtype=basic` is the subtype, as described below. If it is missing, a default subtype will be selected (`basic` for current `rc2014.cfg`).
 - `-clib=sdcc_iy` is the compiler and library choice (`sdcc_iy` is the default and can be omitted). Use `-clib=new` for `z88dk-sccz80`, or add `-compiler=80cc` to select **80cc**.
