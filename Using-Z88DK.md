@@ -39,7 +39,7 @@ sudo apt-get install expect texinfo libxml2-dev flex bison gputils libboost-dev
 
 This will create a populated z88dk directory in the current working directory.
 
-To succeed in building the `z80svg` graphics tool you need the `libxml2` library to be previously installed, although its absence will not prevent the rest of the kit from building.
+The graphics tool `z88dk-z80svg` is part of the default build. Install `libxml2` before you build. The build stops if that library is missing.
 
 Check the installation page for a complete set of dependencies required to be installed before building.
 
@@ -68,45 +68,15 @@ export PATH=${PATH}:${HOME}/z88dk/bin
 export ZCCCFG=${HOME}/z88dk/lib/config
 ```
 
-A system install is not supported in this release of Z88DK.
+A full system install is not fully supported. Keep the tree where you built it. Set `PATH` and `ZCCCFG` as above.
 
 ### Building sdcc for z88dk
 
-To install the `sdcc` compiled specifically for the Z88DK, also called `z88dk-zsdcc`, these are the instructions. If you exported `BUILD_SDCC=1` in the previous step, then `z88dk-zsdcc` will have already been built for you and you do not need to do this step.
+`z88dk-zsdcc` is SDCC 4.6.0 revision 16639, plus [`src/zsdcc/sdcc-z88dk.patch`](https://github.com/z88dk/z88dk/blob/master/src/zsdcc/sdcc-z88dk.patch). `export BUILD_SDCC=1` before `./build.sh` builds it and copies it to `bin/z88dk-zsdcc`. You do not check out SDCC by hand.
 
-Check out the current development version of `sdcc`. If you already have the `sdcc/sdcc-code` tree available from a previous checkout you can instead perform an update.
+If Subversion is slow or blocked, set `BUILD_SDCC_HTTP=1` as well. The build then downloads `zsdcc_r16639_src.tar.gz` from the nightly site. The nightly macOS and Windows packages already contain `z88dk-zsdcc`.
 
-```
-svn checkout svn://svn.code.sf.net/p/sdcc/code/trunk@15248 sdcc-code
-# or if you're doing this to refresh your sdcc installation...
-cd sdcc-code
-svn update -r 15248
-```
-
-You will have to apply the patch found in [`src/zsdcc`](https://github.com/z88dk/z88dk/tree/master/src/zsdcc) and build sdcc from source. Copy [`sdcc-z88dk.patch`](https://github.com/z88dk/z88dk/blob/master/src/zsdcc/sdcc-z88dk.patch) into the `sdcc-code` directory.
-
-The supplied configuration options below disable all ports other than the Z80 family ports, and turn off compilation of many unnecessary libraries and tools. This will also prevent potential errors from completing the build process, and results in a smaller compiler binary.
-
-```
-cd sdcc-code/sdcc
-patch -p0 < ../sdcc-z88dk.patch
-./configure --disable-ds390-port --disable-ds400-port --disable-hc08-port --disable-s08-port --disable-mcs51-port --disable-pic-port --disable-pic14-port --disable-pic16-port --disable-tlcs90-port --disable-xa51-port --disable-stm8-port --disable-pdk13-port --disable-pdk14-port --disable-pdk15-port --disable-pdk16-port --disable-mos6502-port --disable-mos65c02-port --disable-r2k-port --disable-non-free --disable-device-lib --disable-ucsim --disable-packihx --disable-sdcpp --disable-sdcdb --disable-sdbinutil
-make all
-```
-
-Copy the patched `sdcc` executable built in the `src` directory to `{z88dk}/bin` and rename it `z88dk-zsdcc`.
-
-```
-cp src/sdcc  ~/z88dk/bin/z88dk-zsdcc
-```
-
-Undo the patch.
-
-```
-patch -Rp0 < ../sdcc-z88dk.patch
-```
-
-You can stop here and verify the install was successful below. Keeping the sdcc source tree in an unpatched state can allow you to update the zsdcc binary by repeating the steps above as sdcc itself is updated. Both z88dk and sdcc are active projects that see frequent updates.
+Do not build revision 15248. That pin belongs to SDCC 4.5.0. The current patch does not apply to it.
 
 To verify that sdcc is usable from z88dk, try compiling [`sudoku.c`](https://github.com/z88dk/z88dk/blob/master/examples/console/sudoku.c) for the rc2014 target using sdcc:
 
@@ -188,7 +158,7 @@ zcc +rc2014 -subtype=basic -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --fve
 - `--c-code-in-asm` includes C comments in the assembly listing. This is useful to track specifically what assembly is being generated from your C. Often simple adjustments to your C can substantially improve the generated assembly. **Do not use this for your final build**, as some peephole optimisations will be affected by comments interspersed within the assembly files.
 - `--fverbose-asm` produces verbose assembly listings when `--list` is added. **Do not use this for your final build**, as some peephole optimisations will be affected by comments interspersed within the assembly files.
 - `--max-allocs-per-node100000` defines how aggressively the `z88dk-zsdcc` compiler should attempt to optimise the code. Typical values range from 3000 to 400000. Increasing the value produces better code, but the compilation time can become excessive.
-- `--math32` uses the IEEE `math32` library. The traditional `math48` library is linked by `-lm`. The APU Module library is `--am9511` (or equivalent project flags).
+- `-lm` and `--math32` both select IEEE `math32`. On the Z80 that library is `math32`. On the 8085 subtypes it is `math32_8085`. `--math48` selects the 6-byte library on the Z80. Use it with `sccz80` or `80cc`. The APU Module library is `--am9511` (same link as `--math-am9511`).
 - `-llib/target/library` links a specific third-party library installed with `z88dk-lib` (see below).
 - `@mytest.lst` is a file containing a simple list of C and assembly programs to be compiled and linked into one outcome. If you have only one C file, use `myfile.c` on the command line instead.
 - `-o test` specifies the root of the output files. Section images such as `test_CODE.bin` / `test_DATA.bin` and an Intel HEX file are typical after `-create-app`; consult the map file if a zero-length `test.bin` appears (the useful image is often `*_CODE.bin`).
@@ -345,19 +315,17 @@ asm_z80_outp:
 
 ### Floating Point
 
-For the RC2014, the z88dk new library offers two **main** floating point libraries. The [`math48`](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math48/MATH48_MANUAL.txt) library is the default (linked using `-lm`), and has been proven correct over many years. It is usually faster than the default classic library floating point library, `genmath`.
+From z88dk v2.5, `-lm` is [`math32`](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md). `--math32` is the same selection. On a Z80 `+rc2014` build the library is `math32`. On `basic85`, `acia85`, and `uart85` it is `math32_8085`. Before v2.5, newlib `-lm` was math48 and classic `-lm` was genmath.
 
-The computational accuracy provided by `math48` with a 40-bit mantissa is unused by `z88dk-zsdcc` which only supports IEEE-754 single precision floating point with a 24-bit mantissa. The additional accuracy of `math48` is only useful with `z88dk-sccz80` which supports many 4 byte and 6 byte floating point formats.
+`z88dk-zsdcc` stores an IEEE-754 single value (24-bit mantissa). [`math48`](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math48/MATH48_MANUAL.txt) keeps a 40-bit mantissa. Select it with `--math48`, and use `sccz80` or `80cc`. Those extra bits are not kept by `zsdcc`. There is no `math48_8085` library. On the 8085 subtypes use `math32_8085` (`-lm`), `mbf32_8085` (`--math-mbf32`), or `am9511_8085` (`--am9511`).
 
-The [`math32`](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md) library is a **full** IEEE-754 single-precision main maths package (not an adjunct). It takes advantage of z180 (ez80) and z80n ([SpectrumNext](https://www.specnext.com/)) hardware multiply where available, and provides optimised software multiply for the z80 (linked with **`--math32`**). It matches the float layout used by `z88dk-zsdcc`. Compliance is full for normal use, with only **small exceptions** (non-normalised / subnormal edge cases and minor rounding). See also the [z88dk Math32](https://github.com/z88dk/z88dk/wiki/Math32) wiki page.
-
-On the **8085 hybrid** (`basic85`, `acia85`, `uart85`), prefer packages that have been gated on that CPU — for example **mbf32**, **math32** (`math32_8085`), and **am9511** — rather than assuming every Z80 newlib float option applies. The in-tree math suite under `test/suites/math` exercises several of these combinations with `z88dk-ticks`.
+`math32` matches the `zsdcc` float layout. Product paths use round-to-nearest-even. The library does not implement every IEEE exception. See the [z88dk Math32](https://github.com/z88dk/z88dk/wiki/Math32) page.
 
 The z88dk classic library provides [performance benchmarking](https://github.com/z88dk/z88dk/wiki/Classic--Maths-Libraries) of the many floating point math libraries available for z80, including 40-bit BBC BASIC, and 32-bit and 64-bit MS BASIC found in the ROM of classic machines.
 
-In addition, there is an **adjunct** IEEE-754 half-precision library [`math16`](https://github.com/z88dk/z88dk/tree/master/libsrc/math/float/math16) (link with **`--math16`**; 8085 product `math16_8085` via `-clib=8085` / hybrid subtypes). It is approximately 4 times faster than `math32`, but limited to about 3.5 significant decimal digits. **math16 is not a full main library**: for `printf` / format conversion you must also link a main package such as **math32** (`--math32 --math16`) or math48 (`-lm --math16`). See [z88dk Math16](https://github.com/z88dk/z88dk/wiki/Math16).
+[`math16`](https://github.com/z88dk/z88dk/tree/master/libsrc/math/float/math16) is an adjunct half-precision library (`--math16`, or `math16_8085` on the 8085 subtypes). It is about four times faster than `math32`. Results have about 3.5 significant decimal digits. `printf` still needs a main library. Link `-lm --math16` or `--math32 --math16`. For a 6-byte main library on the Z80, link `--math48 --math16` with `sccz80` or `80cc`. See [z88dk Math16](https://github.com/z88dk/z88dk/wiki/Math16).
 
-With the additional [APU Module](https://www.tindie.com/products/feilipu/am9511a-apu-module-pcb/), it is possible to use the [`Am9511A Floating Point library`](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/am9511/readme.md), linked with **`--math-am9511`** (alias **`--am9511`** also works). The library masks differences between Am9511A hardware and IEEE 32-bit layout; the API matches math32-style usage.
+With the additional [APU Module](https://www.tindie.com/products/feilipu/am9511a-apu-module-pcb/), link the [`Am9511A library`](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/am9511/readme.md) with `--am9511` or `--math-am9511`. On the 8085 subtypes the library is `am9511_8085`. The API matches `math32`. Do not put a bare `-lm` ahead of `--am9511` when you need the APU square root.
 
 ## 3rd Party Libraries
 
@@ -540,7 +508,7 @@ The resulting Intel Hex (`mycode.ihx`) can be uploaded to the SCM monitor using 
 
 The `zcc +rc2014 -subtype=basic85` subtype is designed for the RC2014 Classic, Mini, or Micro platforms equipped with a 8085 CPU Module, and the BASIC ROM is installed. The subtype is intended to be loaded to RAM (default code origin `0x9000`, same class of use as **basic**).
 
-It selects the **8085 hybrid** library (`-clib=rc2014-8085`): classic console (`fgetc_cons` / `fputc_cons` style) with the RC2014 8085 CRT, not a full newlib disk fcntl stack. Console I/O is suitable for `printf` / `scanf` under tools such as `z88dk-ticks` (use `-m8085` and load at `0x9000` for BASIC-class images). For IEEE-style float work on 8085, prefer libraries that are actually built and tested for that CPU (see Floating Point above).
+It selects the **8085 hybrid** library (`-clib=rc2014-8085`): classic console (`fgetc_cons` / `fputc_cons` style) with the RC2014 8085 CRT, not a full newlib disk fcntl stack. Console I/O is suitable for `printf` / `scanf` under tools such as `z88dk-ticks` (use `-m8085` and load at `0x9000` for BASIC-class images). `-lm` links `math32_8085`.
 
 Example:
 
@@ -554,7 +522,7 @@ The `zcc +rc2014 -subtype=cpm` subtype is designed for any RC2014 running CP/M.
 
 The CP/M subtype is intended to be run from RAM, and resulting binaries `mycode.bin` or `mycode.com` can be transferred to the RC2014 using `XMODEM` (for example) and stored to disk as `MYCODE.COM` and then run from the CP/M command line. Alternatively `mycode.ihx` files can be transferred using `PIP`, and then converted to `.COM` on the RC2014 using `LOAD`, or `MLOAD`.
 
-As is traditional, programs are loaded at `0x0100` and rely on BDOS calls for all access to hardware. This subtype does not expose a full POSIX-style newlib disk API for CP/M FCB files. To use CP/M file I/O it is necessary to either: use the classic **`+cpm`** target (BDOS FCB `open`/`read`/`write`/…), or use the [ChaN FatFs library](https://github.com/feilipu/z88dk-libraries/tree/master/ff) and the [RC2014 IDE module](https://www.tindie.com/products/Semachthemonkey/8255-based-ide-disk-drive-interface-for-rc2014/) for direct access to FAT32 formatted CF or IDE drives.
+Programs load at `0x0100`. Console, reader, punch, and list use BDOS. `open`, `creat`, `read`, `write`, `lseek`, `close`, and `fopen` use the CP/M FCB driver (8.3 names). This is the same driver as newlib `+cpm`. It is not a host path API. For a FAT volume on the [RC2014 IDE module](https://www.tindie.com/products/Semachthemonkey/8255-based-ide-disk-drive-interface-for-rc2014/), install the [ChaN FatFs library](https://github.com/feilipu/z88dk-libraries/tree/master/ff). Classic FCB I/O is also available on the [standard CP/M target](https://github.com/z88dk/z88dk/wiki/Platform---CPM) with `zcc +cpm`.
 
 The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/target/rc2014/crt_config.inc).
 
@@ -566,7 +534,7 @@ zcc +rc2014 -subtype=cpm -clib=sdcc_iy -SO3 -v -m --list --max-allocs-per-node10
 
 The [ChaN FatFs library](https://github.com/feilipu/z88dk-libraries/tree/master/ff) `ff` must be installed for the RC2014 target (`z88dk-lib +rc2014 ff`), and then used as shown.
 
-As noted above, to access the CP/M file system with classic FCB I/O use the [z88dk standard CP/M target](https://github.com/z88dk/z88dk/wiki/Platform---CPM): `zcc +cpm -subtype=default` (optionally `-clib=8085` on 8085 CP/M systems). That path is covered by in-tree `z88dk-ticks` tests for serial and disk I/O.
+`zcc +cpm -subtype=default` is the classic CP/M target (add `-clib=8085` on 8085 CP/M). In-tree `z88dk-ticks` tests cover serial and disk I/O for that target and for `+rc2014 -subtype=cpm`.
 
 ### HBIOS target (RomWBW)
 
@@ -631,23 +599,17 @@ zcc +hbios -clib=sdcc_iy -SO3 -v -m --list --max-allocs-per-node100000 -llib/hbi
 #include <time.h>
 #include <sys/time.h>
 
-#if __RC2014
-#include <lib/rc2014/time.h>        /* Declaration of system time */
-#warning No timer calculation possible.
+#if __HBIOS
+#include <lib/hbios/time.h>
+#include <lib/hbios/ff.h>
+#include <lib/hbios/diskio_hbios.h>
+#include <arch/hbios.h>
+#elif __RC2014
+#include <lib/rc2014/time.h>
+#include <lib/rc2014/ff.h>
+#include <arch/rc2014/diskio.h>
 #else
-#error Do you have time?
-#endif
-
-//#if __RC2014                      /* CPM subtype */
-//#include <lib/rc2014/ff.h>        /* Declarations of FatFs API */
-//#include <arch/rc2014/diskio.h>   /* Declarations of diskio & IDE functions */
-
-#if __RC2014                        /* HBIOS subtype */
-#include <lib/hbios/ff.h>           /* Declarations of FatFs API */
-#include <lib/hbios/diskio_hbios.h> /* Declarations of diskio functions */
-#include <arch/hbios.h>             /* Declarations of HBIOS functions */
-#else
-#warning - no FatFs library available
+#error Build with +rc2014 -subtype=cpm or with +hbios
 #endif
 
 // #pragma output CRT_ORG_BSS = 0x9000     // for hbios move bss origin to address 0x9000 (check map to confirm there is no overlap between data and bss sections)
@@ -747,4 +709,4 @@ int main (void)
 
 ## Page accuracy
 
-Checked against z88dk tree `lib/config/rc2014.cfg`, `lib/config/hbios.cfg`, and live tools (2026-07). Prefer `zcc +rc2014 -h` / `zcc +hbios -h` if this page and the tree disagree.
+Checked against the z88dk tree on 12 Nov 2026 (`rc2014.cfg`, `hbios.cfg`, the v2.5 `-lm` rule, and the SDCC 4.6.0 r16639 pin). Prefer `zcc +rc2014 -h` and `zcc +hbios -h` when this page and the tree disagree.
