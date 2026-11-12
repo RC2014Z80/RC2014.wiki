@@ -35,6 +35,7 @@ Use the topic pages below for short STE-style context. Buy kits and read full gu
 # Programming C
 
 * [Using Z88DK](Using-Z88DK)
+* [Using HI-TECH C](Using-HI-TECH-C)
 
 # [Appendix](Appendix)
 

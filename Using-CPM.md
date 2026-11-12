@@ -38,7 +38,7 @@ Several alternate implementations of CP/M 2.2 are available for the RC2014. As i
 These include:
 * Grant Searle's implementation, as described above, uses the [RC2014 Pro](https://z80kits.com/shop/rc2014-pro/) as a basis.
 * [RomWBW](https://github.com/wwarthen/RomWBW) implementation, uses the [RC2014 Zed](https://z80kits.com/shop/rc2014-zed/) as a basis,  requiring the [512k ROM 512k RAM module](https://z80kits.com/shop/512k-rom-512k-ram-module/), it provides substantial hardware flexibility, [HBIOS / system documentation](https://github.com/wwarthen/RomWBW/tree/master/Doc) (see [RomWBW System Guide](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20System%20Guide.pdf) and [RomWBW Hardware](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Hardware.pdf)), and loads and runs from ROM.
-* [CP/M-IDE](https://github.com/RC2014Z80/RC2014/tree/master/ROMs/CPM-IDE) implementation, uses [RC2014 Pro](https://z80kits.com/shop/rc2014-pro/) as a basis, can optionally use the [IDE Hard Drive Module](https://z80kits.com/shop/rc2014-ide-hard-drive-module/) to attach a PATA drive, provides fast FAT32 formatted disk access and serial interfaces, and loads and runs from ROM.
+* [CP/M-IDE](https://github.com/feilipu/CPM-IDE) runs CP/M 2.2 from a 32 kB ROM on a Z80 or an 8085. The usual machine is an [RC2014 Pro](https://z80kits.com/shop/rc2014-pro/) with 64 kB RAM. The disk is one FAT16 or FAT32 volume on the [Compact Flash Module](https://z80kits.com/shop/compact-flash-module/) or the [IDE Hard Drive Module](https://rc2014.co.uk/ide-hard-drive-module/). A drive letter is a directory on that volume. Read [Getting started](https://github.com/feilipu/CPM-IDE/blob/master/docs/getting-started.md) and [Hardware](https://github.com/feilipu/CPM-IDE/blob/master/docs/hardware.md).
 
 ## Z-System
 
@@ -52,3 +52,7 @@ Manual.pdf](https://github.com/wwarthen/RomWBW/blob/master/Doc/CPM/CPM%20Manual.
 
 The other choice is to use the most popular non-DRI CP/M "clone" which is generally referred to as Z-System. It is intended to be functionally equivalent to CP/M and should run all CP/M 2.2 code. It is optimized for the Z80 CPU (as opposed to 8080 for CP/M) and has some potentially useful improvements. Please refer to [ZSDOS
 Manual.pdf](https://github.com/wwarthen/RomWBW/blob/master/Doc/CPM/ZSDOS%20Manual.pdf) and [ZCPR Manual.pdf](https://github.com/wwarthen/RomWBW/blob/master/Doc/CPM/ZCPR%20Manual.pdf) for more information on Z-System usage.
+
+## Applications
+
+* [HI-TECH Z80 C](Using-HI-TECH-C) is a C compiler that runs under CP/M on a Z80.
