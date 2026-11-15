@@ -1,6 +1,6 @@
 Welcome to the RC2014 wiki!
 
-Use the topic pages below for short STE-style context. Buy kits and read full guides on **[z80kits.com](https://z80kits.com/)** and **[rc2014.co.uk](https://rc2014.co.uk/)**. This wiki does not replace those sites.
+Buy kits and read full guides on **[z80kits.com](https://z80kits.com/)** and **[rc2014.co.uk](https://rc2014.co.uk/)**. This wiki does not replace those sites.
 
 # [Introduction](Introduction)
 
